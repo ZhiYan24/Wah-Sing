@@ -9,9 +9,15 @@ const envSchema = z.object({
   VITE_PUBLIC_POSTHOG_KEY: z.string().optional(),
 });
 
-// Validate `process.env` against our schema
-// and return the result
-const env = envSchema.parse(import.meta.env);
+const result = envSchema.safeParse(import.meta.env);
+
+if (!result.success) {
+  throw new Error(`Invalid web environment configuration:\n${z.prettifyError(result.error)}`, {
+    cause: result.error,
+  });
+}
+
+const env = result.data;
 
 // Export the result so we can use it in the project
 export { env };
