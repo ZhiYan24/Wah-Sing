@@ -57,9 +57,6 @@ bun install
 # https://playwright.dev/docs/browsers
 bunx playwright install chromium --with-deps
 
-# Login to OpenBao to have access to secrets.
-bun run secrets
-
 # Build API
 bun run build:api
 

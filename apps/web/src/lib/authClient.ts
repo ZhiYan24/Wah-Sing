@@ -14,7 +14,7 @@ const authClient = createAuthClient({
 export function signIn() {
   void authClient.signIn
     .social({
-      provider: "keycloak",
+      provider: "google",
       callbackURL: window.location.href,
     })
     .then((result) => {

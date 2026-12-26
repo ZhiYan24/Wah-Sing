@@ -3,7 +3,7 @@ import * as schema from "@wahsing/db/schema";
 import type { Session, User } from "better-auth";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { customSession, genericOAuth } from "better-auth/plugins";
+import { customSession } from "better-auth/plugins";
 
 import { env } from "../env.ts";
 import { getRoleFromJwt } from "./accessControl.ts";
@@ -26,6 +26,12 @@ export const auth = betterAuth({
   baseURL: env.SERVER_URL,
   trustedOrigins: [env.BETTER_AUTH_URL],
   database: drizzleAdapter(db, { schema, provider: "pg" }),
+  socialProviders: {
+    google: {
+      clientId: env.GOOGLE_CLIENT_ID,
+      clientSecret: env.GOOGLE_CLIENT_SECRET,
+    },
+  },
 
   user: {
     additionalFields: {
@@ -51,39 +57,23 @@ export const auth = betterAuth({
         before: async (user) => ({
           data: {
             ...user,
-            // @ts-expect-error full_email is an additional field on the user object
-            id: user["full_email"].split("@")[0],
+            id: (
+              (user["full_email"] as string | undefined) ??
+              user.email
+            ).split("@")[0],
           },
         }),
       },
     },
   },
 
-  // https://better-auth.com/docs/plugins/generic-oauth#add-the-plugin-to-your-auth-config
   plugins: [
-    genericOAuth({
-      config: [
-        {
-          providerId: "keycloak",
-          clientId: env.AUTH_CLIENT_ID,
-          clientSecret: env.AUTH_CLIENT_SECRET,
-          discoveryUrl: `${env.AUTH_ISSUER}/.well-known/openid-configuration`,
-          // Better Auth skips the provider when discovery fails and these are unset,
-          // which blocks reading a stored access token.
-          authorizationUrl: `${env.AUTH_ISSUER}/protocol/openid-connect/auth`,
-          tokenUrl: `${env.AUTH_ISSUER}/protocol/openid-connect/token`,
-          redirectURI: `${env.SERVER_URL}/api/auth/callback/keycloak`,
-          scopes: ["openid", "email", "profile", "offline_access"],
-        },
-      ],
-    }),
-
     // Reference: https://better-auth.com/docs/concepts/session-management#customizing-session-response
     customSession(async ({ user, session }, ctx): Promise<Auth> => {
       const jwtPayload = await getJwtPayloadFromHeaders(ctx.headers);
       return {
         session,
-        user: { ...user, role: getRoleFromJwt(jwtPayload) },
+        user: { ...user, role: jwtPayload ? getRoleFromJwt(jwtPayload) : "user" },
       };
     }),
   ],

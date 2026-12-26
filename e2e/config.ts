@@ -17,9 +17,9 @@ export const stackEnv = {
   BETTER_AUTH_SECRET,
   ADMIN_GROUP,
   ALLOWED_ORIGINS_REGEX: `^https?://localhost:${WEB_PORT}$`,
-  AUTH_ISSUER: "https://auth.example.com",
-  AUTH_CLIENT_ID: "e2e-client",
-  AUTH_CLIENT_SECRET: "e2e-secret",
-  AUTH_JWKS_URI: "https://auth.example.com/.well-known/jwks.json",
+  GOOGLE_CLIENT_ID: "e2e-google-client",
+  GOOGLE_CLIENT_SECRET: "e2e-google-secret",
+  GOOGLE_CLIENT_ID: "e2e-google-client",
+  GOOGLE_CLIENT_SECRET: "e2e-google-secret",
   VITE_SERVER_URL: API_URL,
 };

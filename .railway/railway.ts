@@ -1,8 +1,8 @@
 import { defineRailway, github, postgres, preserve, project, service, volume } from "railway/iac";
 
 export default defineRailway(() => {
-  const WahSing = github("scottylabs-labrador/WahSing", {
-    branch: "demo",
+  const WahSing = github("ZhiYan24/Wah-Sing", {
+    branch: "main",
     checkSuites: false,
   });
 
@@ -50,11 +50,9 @@ export default defineRailway(() => {
     env: {
       ADMIN_GROUP: "wahsing-admins",
       ALLOWED_ORIGINS_REGEX: "https://stack.scottylabs.org",
-      AUTH_CLIENT_ID: "wahsing-prod",
-      AUTH_CLIENT_SECRET: preserve(),
-      AUTH_ISSUER: "https://idp.scottylabs.org/realms/labrador",
-      AUTH_JWKS_URI: "https://idp.scottylabs.org/realms/labrador/protocol/openid-connect/certs",
       BETTER_AUTH_URL: "https://stack.scottylabs.org",
+      GOOGLE_CLIENT_ID: preserve(),
+      GOOGLE_CLIENT_SECRET: preserve(),
       DATABASE_URL: "${{Postgres.DATABASE_URL}}",
       SENTRY_DSN: preserve(),
       SERVER_URL: "https://api.stack.scottylabs.org",

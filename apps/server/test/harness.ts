@@ -42,7 +42,7 @@ export async function seedUser(opts: {
   await testDb.insert(account).values({
     id: `${opts.id}-account`,
     accountId: opts.accountId,
-    providerId: "keycloak",
+    providerId: "google",
     userId: opts.id,
     createdAt: now,
     updatedAt: now,
@@ -52,8 +52,8 @@ export async function seedUser(opts: {
 export function bearerToken(opts: { sub: string; groups?: string[] }) {
   return jwt.sign({ sub: opts.sub, groups: opts.groups }, privateKeyPem, {
     algorithm: "RS256",
-    issuer: process.env["AUTH_ISSUER"],
-    audience: process.env["AUTH_CLIENT_ID"],
+    issuer: "https://accounts.google.com",
+    audience: process.env["GOOGLE_CLIENT_ID"],
     keyid: "test-kid",
     expiresIn: "1h",
   });

@@ -55,7 +55,7 @@ export async function seedUser(opts: {
   await db.insert(account).values({
     id: `${opts.id}-account`,
     accountId: opts.accountId,
-    providerId: "keycloak",
+    providerId: "google",
     userId: opts.id,
     accessToken: accessToken(opts.accountId, opts.groups),
     accessTokenExpiresAt: new Date(now.getTime() + 60 * 60 * 1000),

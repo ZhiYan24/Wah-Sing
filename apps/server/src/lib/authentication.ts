@@ -84,7 +84,7 @@ export async function verifyOidc(request: express.Request): Promise<jwt.JwtPaylo
   }
 }
 
-const client = jwksClient({ jwksUri: env.AUTH_JWKS_URI });
+const client = jwksClient({ jwksUri: "https://www.googleapis.com/oauth2/v3/certs" });
 export function verifyBearer(request: express.Request): Promise<jwt.JwtPayload | null> {
   return new Promise((resolve) => {
     const token = request.headers.authorization?.split(" ")[1];
@@ -109,7 +109,7 @@ export function verifyBearer(request: express.Request): Promise<jwt.JwtPayload |
           return callback(null, key.getPublicKey());
         });
       },
-      { issuer: env.AUTH_ISSUER, audience: env.AUTH_CLIENT_ID },
+      { issuer: "https://accounts.google.com", audience: env.GOOGLE_CLIENT_ID },
       (error, decoded) => {
         // Check if the token is valid
         if (error) {

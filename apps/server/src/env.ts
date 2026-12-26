@@ -5,10 +5,8 @@ import { z } from "zod";
 const envSchema = z.object({
   ADMIN_GROUP: z.string(),
   ALLOWED_ORIGINS_REGEX: z.string(),
-  AUTH_ISSUER: z.url(),
-  AUTH_CLIENT_ID: z.string(),
-  AUTH_CLIENT_SECRET: z.string(),
-  AUTH_JWKS_URI: z.url(),
+  GOOGLE_CLIENT_ID: z.string(),
+  GOOGLE_CLIENT_SECRET: z.string(),
   BETTER_AUTH_URL: z.url(), // https://www.better-auth.com/docs/installation#set-environment-variables
   DATABASE_URL: z.string(),
   SENTRY_DSN: z.string().optional(),
