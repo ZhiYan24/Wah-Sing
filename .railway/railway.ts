@@ -51,7 +51,6 @@ export default defineRailway(() => {
     },
     networking: { privateNetworkEndpoint: "wahsingserver" },
     env: {
-      ADMIN_GROUP: "wahsing-admins",
       ALLOWED_ORIGINS_REGEX: "https://stack.scottylabs.org",
       BETTER_AUTH_URL: "https://stack.scottylabs.org",
       GOOGLE_CLIENT_ID: preserve(),

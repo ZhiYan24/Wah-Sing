@@ -1,7 +1,9 @@
 // https://tsoa-community.github.io/docs/authentication.html#authentication
 // https://medium.com/@alexandre.penombre/tsoa-the-library-that-will-supercharge-your-apis-c551c8989081
 
+import { account, user } from "@wahsing/db/schema";
 import { fromNodeHeaders } from "better-auth/node";
+import { eq } from "drizzle-orm";
 import type * as express from "express";
 import jwt from "jsonwebtoken";
 import jwksClient from "jwks-rsa";
@@ -16,13 +18,11 @@ import {
 } from "../middlewares/errorHandler.ts";
 import { auth } from "./auth.ts";
 import { getJwtPayloadFromHeaders } from "./authUtils.ts";
+import { db } from "./db.ts";
 
 export const OIDC_AUTH = "oidc";
 export const BEARER_AUTH = "bearerAuth";
 export const ADMIN_SCOPE = "admins";
-const SCOPE_TO_GROUP: Record<string, string> = {
-  [ADMIN_SCOPE]: env.ADMIN_GROUP,
-};
 
 declare module "express" {
   interface Request {
@@ -132,7 +132,7 @@ export function verifyBearer(request: express.Request): Promise<jwt.JwtPayload |
   });
 }
 
-const verifyScope = (
+const verifyScope = async (
   request: express.Request,
   decoded: jwt.JwtPayload | null,
   resolve: (value: unknown) => void,
@@ -145,7 +145,7 @@ const verifyScope = (
     return reject({});
   }
 
-  if (!hasAnyScope(decoded?.["groups"], scopes)) {
+  if (!(await hasRequiredScope(decoded, scopes))) {
     request.authErrors?.push(
       new AuthorizationError("Insufficient permissions to access this resource."),
     );
@@ -156,21 +156,22 @@ const verifyScope = (
   return resolve({});
 };
 
-// Verify if the groups contain ANY of the required scopes
-const hasAnyScope = (groups?: string[], scopes?: string[]) => {
+const hasRequiredScope = async (decoded: jwt.JwtPayload, scopes?: string[]) => {
   // If no scopes are required, return true
   if (!scopes || scopes.length === 0) {
     return true;
   }
 
-  // If no groups are present, return false
-  if (!groups || groups.length === 0) {
+  if (typeof decoded.sub !== "string") {
     return false;
   }
 
-  // Check if any of the groups contain any of the required scopes
-  return groups.some((group) =>
-    // Default to the scope if it is not in the mapping to a group
-    scopes.map((scope) => SCOPE_TO_GROUP[scope] ?? scope).includes(group),
-  );
+  const rows = await db
+    .select({ role: user.role })
+    .from(user)
+    .innerJoin(account, eq(user.id, account.userId))
+    .where(eq(account.accountId, decoded.sub));
+
+  const role = rows[0]?.role;
+  return scopes.includes(ADMIN_SCOPE) ? role === "admin" : false;
 };

@@ -7,7 +7,6 @@ export const API_URL = `http://localhost:${API_PORT}`;
 export const DATABASE_URL = `postgresql://postgres:postgres@127.0.0.1:${PG_PORT}/postgres`;
 
 export const BETTER_AUTH_SECRET = "e2e-auth-secret-A7f3kQ9mN2pL8xR4wY6vC1bH5tJ0sU3";
-export const ADMIN_GROUP = "e2e-admins";
 
 export const stackEnv = {
   DATABASE_URL,
@@ -15,10 +14,7 @@ export const stackEnv = {
   SERVER_URL: API_URL,
   BETTER_AUTH_URL: WEB_URL,
   BETTER_AUTH_SECRET,
-  ADMIN_GROUP,
   ALLOWED_ORIGINS_REGEX: `^https?://localhost:${WEB_PORT}$`,
-  GOOGLE_CLIENT_ID: "e2e-google-client",
-  GOOGLE_CLIENT_SECRET: "e2e-google-secret",
   GOOGLE_CLIENT_ID: "e2e-google-client",
   GOOGLE_CLIENT_SECRET: "e2e-google-secret",
   VITE_SERVER_URL: API_URL,

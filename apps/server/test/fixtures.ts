@@ -30,9 +30,9 @@ export async function seedBob() {
 }
 
 export async function seedAdmin() {
-  await seedUser(adminUser);
+  await seedUser({ ...adminUser, role: "admin" });
 }
 
 export const aliceAuth = () => authHeader({ sub: alice.accountId });
 export const bobAuth = () => authHeader({ sub: bob.accountId });
-export const adminAuth = () => authHeader({ sub: adminUser.accountId, groups: ["test-admins"] });
+export const adminAuth = () => authHeader({ sub: adminUser.accountId });

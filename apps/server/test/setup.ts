@@ -1,7 +1,6 @@
 import { beforeEach, vi } from "vitest";
 
 /** Seeds env vars before app modules that validate process.env are imported. */
-process.env["ADMIN_GROUP"] ??= "test-admins";
 process.env["ALLOWED_ORIGINS_REGEX"] ??= ".*";
 process.env["GOOGLE_CLIENT_ID"] ??= "test-google-client-id";
 process.env["GOOGLE_CLIENT_SECRET"] ??= "test-google-client-secret";

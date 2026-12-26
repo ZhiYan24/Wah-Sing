@@ -28,6 +28,7 @@ export async function seedUser(opts: {
   name: string;
   email: string;
   accountId: string;
+  role?: "admin" | "user";
 }) {
   const now = new Date();
   await testDb.insert(user).values({
@@ -35,6 +36,7 @@ export async function seedUser(opts: {
     name: opts.name,
     email: opts.email,
     emailVerified: true,
+    role: opts.role ?? "user",
     createdAt: now,
     updatedAt: now,
   });
@@ -48,8 +50,8 @@ export async function seedUser(opts: {
   });
 }
 
-export function bearerToken(opts: { sub: string; groups?: string[] }) {
-  return jwt.sign({ sub: opts.sub, groups: opts.groups }, privateKeyPem, {
+export function bearerToken(opts: { sub: string }) {
+  return jwt.sign({ sub: opts.sub }, privateKeyPem, {
     algorithm: "RS256",
     issuer: "https://accounts.google.com",
     audience: process.env["GOOGLE_CLIENT_ID"],
@@ -58,6 +60,6 @@ export function bearerToken(opts: { sub: string; groups?: string[] }) {
   });
 }
 
-export function authHeader(opts: { sub: string; groups?: string[] }) {
+export function authHeader(opts: { sub: string }) {
   return { Authorization: `Bearer ${bearerToken(opts)}` };
 }

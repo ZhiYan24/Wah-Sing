@@ -3,7 +3,6 @@ import { z } from "zod";
 
 // Define the schema as an object with all of the env variables and their types
 const envSchema = z.object({
-  ADMIN_GROUP: z.string(),
   ALLOWED_ORIGINS_REGEX: z.string(),
   GOOGLE_CLIENT_ID: z.string(),
   GOOGLE_CLIENT_SECRET: z.string(),

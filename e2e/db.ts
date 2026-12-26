@@ -2,7 +2,7 @@ import { account, session, user } from "@wahsing/db/schema";
 import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 
-import { ADMIN_GROUP, DATABASE_URL } from "./config.ts";
+import { DATABASE_URL } from "./config.ts";
 
 export const db = drizzle(DATABASE_URL);
 
@@ -26,10 +26,10 @@ export async function resetDb() {
   await db.execute(sql`TRUNCATE TABLE "session", "account", "verification", "user" CASCADE`);
 }
 
-function accessToken(sub: string, groups: string[] = []) {
+function accessToken(sub: string) {
   const header = Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url");
   const payload = Buffer.from(
-    JSON.stringify({ sub, groups, iss: "https://auth.example.com", aud: "e2e-client" }),
+    JSON.stringify({ sub, iss: "https://auth.example.com", aud: "e2e-client" }),
   ).toString("base64url");
   return `${header}.${payload}.sig`;
 }
@@ -40,7 +40,7 @@ export async function seedUser(opts: {
   email: string;
   accountId: string;
   sessionToken: string;
-  groups?: string[];
+  role?: "admin" | "user";
 }) {
   const now = new Date();
   await db.insert(user).values({
@@ -48,6 +48,7 @@ export async function seedUser(opts: {
     name: opts.name,
     email: opts.email,
     emailVerified: true,
+    role: opts.role ?? "user",
     createdAt: now,
     updatedAt: now,
   });
@@ -56,7 +57,7 @@ export async function seedUser(opts: {
     accountId: opts.accountId,
     providerId: "google",
     userId: opts.id,
-    accessToken: accessToken(opts.accountId, opts.groups),
+    accessToken: accessToken(opts.accountId),
     accessTokenExpiresAt: new Date(now.getTime() + 60 * 60 * 1000),
     createdAt: now,
     updatedAt: now,
@@ -76,5 +77,5 @@ export async function seedAlice() {
 }
 
 export async function seedAdmin() {
-  await seedUser({ ...adminUser, groups: [ADMIN_GROUP] });
+  await seedUser({ ...adminUser, role: "admin" });
 }
