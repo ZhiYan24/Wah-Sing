@@ -6,6 +6,9 @@
       "cache": false,
       "persistent": true
     },
+    "@wahsing/web#build": {
+      "env": ["VITE_SERVER_URL", "VITE_PUBLIC_POSTHOG_HOST", "VITE_PUBLIC_POSTHOG_KEY"]
+    },
     "@wahsing/server#build:api": {},
     "build": {
       "dependsOn": ["^build", "@wahsing/server#build:api"],

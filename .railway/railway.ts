@@ -30,7 +30,7 @@ export default defineRailway(() => {
     env: {
       VITE_PUBLIC_POSTHOG_HOST: preserve(),
       VITE_PUBLIC_POSTHOG_KEY: preserve(),
-      VITE_SERVER_URL: "${{@wahsing/server.SERVER_URL}}",
+      VITE_SERVER_URL: "https://api.wah-sing.com",
     },
   });
   const _wahsingserver = service("@wahsing/server", {
