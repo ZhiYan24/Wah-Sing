@@ -51,13 +51,13 @@ export default defineRailway(() => {
     },
     networking: { privateNetworkEndpoint: "wahsingserver" },
     env: {
-      ALLOWED_ORIGINS_REGEX: "https://stack.scottylabs.org",
-      BETTER_AUTH_URL: "https://stack.scottylabs.org",
+      ALLOWED_ORIGINS_REGEX: "https://wah-sing.com",
+      BETTER_AUTH_URL: "https://wah-sing.com",
       GOOGLE_CLIENT_ID: preserve(),
       GOOGLE_CLIENT_SECRET: preserve(),
       DATABASE_URL: "${{Postgres.DATABASE_URL}}",
       SENTRY_DSN: preserve(),
-      SERVER_URL: "https://api.stack.scottylabs.org",
+      SERVER_URL: "https://api.wah-sing.com",
     },
   });
 
