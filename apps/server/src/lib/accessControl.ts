@@ -1,10 +1,8 @@
-import type { Role, User } from "@wahsing/access-control";
+import type { User } from "@wahsing/access-control";
 import { account, user } from "@wahsing/db/schema";
 import { eq } from "drizzle-orm";
 import type { Request as ExpressRequest } from "express";
-import type jwt from "jsonwebtoken";
 
-import { env } from "../env.ts";
 import { verifyBearer, verifyOidc } from "./authentication.ts";
 import { db } from "./db.ts";
 
@@ -38,22 +36,6 @@ export async function getAcUserFromRequest(req: ExpressRequest): Promise<User> {
 
   return {
     id: dbUser.id,
-    role: getRoleFromJwt(jwtPayload),
+    role: dbUser.role,
   };
-}
-
-export function getRoleFromJwt(jwtPayload: jwt.JwtPayload | null | undefined | string): Role {
-  // When the user is not authenticated, return a guest role.
-  if (!jwtPayload || typeof jwtPayload !== "object") {
-    return "guest";
-  }
-
-  // When the user is authenticated but not in any groups, return a user role.
-  const groups = jwtPayload["groups"];
-  if (!groups) {
-    return "user";
-  }
-
-  // When the user is in the admin group, return an admin role.
-  return groups.includes(env.ADMIN_GROUP) ? "admin" : "user";
 }

@@ -6,8 +6,6 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { customSession } from "better-auth/plugins";
 
 import { env } from "../env.ts";
-import { getRoleFromJwt } from "./accessControl.ts";
-import { getJwtPayloadFromHeaders } from "./authUtils.ts";
 import { db } from "./db.ts";
 
 /**
@@ -33,13 +31,23 @@ export const auth = betterAuth({
     },
   },
 
+  user: {
+    additionalFields: {
+      role: {
+        type: "string",
+        required: true,
+        defaultValue: "user",
+      },
+    },
+  },
+
   plugins: [
     // Reference: https://better-auth.com/docs/concepts/session-management#customizing-session-response
-    customSession(async ({ user, session }, ctx): Promise<Auth> => {
-      const jwtPayload = await getJwtPayloadFromHeaders(ctx.headers);
+    customSession(async ({ user, session }): Promise<Auth> => {
+      const role = (user as typeof user & { role: Role }).role;
       return {
         session,
-        user: { ...user, role: jwtPayload ? getRoleFromJwt(jwtPayload) : "user" },
+        user: { ...user, role },
       };
     }),
   ],
