@@ -5,8 +5,8 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@scottystack/db": ["../../packages/db/src/index.ts"],
-      "@scottystack/db/*": ["../../packages/db/src/*"]
+      "@wahsing/db": ["../../packages/db/src/index.ts"],
+      "@wahsing/db/*": ["../../packages/db/src/*"]
     }
   },
   "spec": {

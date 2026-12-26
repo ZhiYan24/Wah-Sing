@@ -1,4 +1,4 @@
-import { user } from "@scottystack/db/schema";
+import { user } from "@wahsing/db/schema";
 import { desc } from "drizzle-orm";
 
 import { db } from "../lib/db.ts";

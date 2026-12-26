@@ -1,12 +1,12 @@
 {
-  "name": "@scottystack/server",
+  "name": "@wahsing/server",
   "version": "0.0.0",
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.5.4",
-    "@scottystack/access-control": "workspace:*",
-    "@scottystack/db": "workspace:*",
     "@sentry/bun": "^10.42.0",
     "@tsoa/runtime": "^7.0.0-alpha.0",
+    "@wahsing/access-control": "workspace:*",
+    "@wahsing/db": "workspace:*",
     "better-auth": "^1.7.7",
     "cors": "^2.8.6",
     "drizzle-orm": "^0.45.2",

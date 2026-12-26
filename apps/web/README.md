@@ -1,3 +1,3 @@
 # Web
 
-See [Frontend Documentation](https://github.com/ScottyLabs/ScottyStack/wiki/Frontend).
+See [Frontend Documentation](https://github.com/ScottyLabs/WahSing/wiki/Frontend).
