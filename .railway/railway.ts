@@ -9,7 +9,10 @@ export default defineRailway(() => {
   const Postgres = postgres("Postgres");
   Postgres.deploy = { sleepApplication: true };
   Postgres.networking = { privateNetworkEndpoint: "postgres" };
-  const postgresVolume = volume("postgres-volume");
+  const postgresVolume = volume("postgres-volume", {
+    region: "ams",
+    sizeMB: 500,
+  });
   const _wahsingweb = service("@wahsing/web", {
     source: WahSing,
     build: {
