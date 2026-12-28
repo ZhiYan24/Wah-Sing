@@ -1,0 +1,2866 @@
+[
+  {
+    "name": "House Special",
+    "note": null,
+    "items": [
+      {
+        "name": "Fried Chicken Wings (4)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 675
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 900
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 900
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 975
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 975
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 1025
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 1025
+          }
+        ]
+      },
+      {
+        "name": "Fried Half Chicken",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 725
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 950
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 950
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 1025
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 1025
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 1075
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 1075
+          }
+        ]
+      },
+      {
+        "name": "Chicken Wings with Garlic Sauce",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 750
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 975
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 975
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 1050
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 1050
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 1100
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Bar-B-Q Wings",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 750
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 975
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 975
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 1050
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 1050
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 1100
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Honey Wings",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 750
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 975
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 975
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 1050
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 1050
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 1100
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Fried Scallops (8)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 550
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 750
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 750
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 850
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 850
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 900
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 900
+          }
+        ]
+      },
+      {
+        "name": "Chicken Gizzards",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 550
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 775
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 775
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 850
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 850
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 900
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 900
+          }
+        ]
+      },
+      {
+        "name": "Chicken Liver",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 550
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 775
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 775
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 850
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 850
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 900
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 900
+          }
+        ]
+      },
+      {
+        "name": "Fried Boneless Chicken",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 650
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 875
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 875
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 950
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 950
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 1000
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 1000
+          }
+        ]
+      },
+      {
+        "name": "Boneless Spare Ribs",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 750
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 875
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 875
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 950
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 950
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 1100
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Spare Rib Tips",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 600
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 825
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 825
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 900
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 900
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 950
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 950
+          }
+        ]
+      },
+      {
+        "name": "Fried Pork Chop (2)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 600
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 825
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 825
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 900
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 900
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 950
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 950
+          }
+        ]
+      },
+      {
+        "name": "Fried Crab Sticks (8)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 525
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 750
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 750
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 850
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 850
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 900
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 900
+          }
+        ]
+      },
+      {
+        "name": "Fried Shrimp (20)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 650
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 875
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 875
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 950
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 950
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 1000
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 1000
+          }
+        ]
+      },
+      {
+        "name": "Fried Jumbo Shrimp (8)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 825
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 1025
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 1025
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 1100
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 1100
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 1150
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 1150
+          }
+        ]
+      },
+      {
+        "name": "Fried Whiting Fish (4)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 650
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 875
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 875
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 950
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 950
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 1000
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 1000
+          }
+        ]
+      },
+      {
+        "name": "Chicken Nuggets (8)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 525
+          },
+          {
+            "label": "w. French Fries",
+            "priceCents": 750
+          },
+          {
+            "label": "w. Fried Rice",
+            "priceCents": 750
+          },
+          {
+            "label": "w. Pork Fried Rice",
+            "priceCents": 850
+          },
+          {
+            "label": "w. Chicken Fried Rice",
+            "priceCents": 850
+          },
+          {
+            "label": "w. Beef Fried Rice",
+            "priceCents": 900
+          },
+          {
+            "label": "w. Shrimp Fried Rice",
+            "priceCents": 900
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Appetizers",
+    "note": null,
+    "items": [
+      {
+        "name": "Shrimp Egg Roll",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 175
+          }
+        ]
+      },
+      {
+        "name": "Egg Roll",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 175
+          }
+        ]
+      },
+      {
+        "name": "Spare Ribs",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Small",
+            "priceCents": 900
+          },
+          {
+            "label": "Large",
+            "priceCents": 1600
+          }
+        ]
+      },
+      {
+        "name": "Roast Pork",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Small",
+            "priceCents": 750
+          },
+          {
+            "label": "Large",
+            "priceCents": 1350
+          }
+        ]
+      },
+      {
+        "name": "Spring Roll (2)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 275
+          }
+        ]
+      },
+      {
+        "name": "French Fries",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 325
+          }
+        ]
+      },
+      {
+        "name": "Fried Wonton",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "6 pieces",
+            "priceCents": 325
+          },
+          {
+            "label": "12 pieces",
+            "priceCents": 550
+          }
+        ]
+      },
+      {
+        "name": "Fried Green Banana",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 425
+          }
+        ]
+      },
+      {
+        "name": "Onion Rings (10)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 300
+          }
+        ]
+      },
+      {
+        "name": "Fried Dumplings (8)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 800
+          }
+        ]
+      },
+      {
+        "name": "Steamed Dumplings (8)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 800
+          }
+        ]
+      },
+      {
+        "name": "Apple Stick (8)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 300
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Soup",
+    "note": "w. Crispy Noodles",
+    "items": [
+      {
+        "name": "Wonton Mix Egg Drop Soup",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 425
+          },
+          {
+            "label": "Quart",
+            "priceCents": 700
+          }
+        ]
+      },
+      {
+        "name": "Wonton Soup",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 325
+          },
+          {
+            "label": "Quart",
+            "priceCents": 575
+          }
+        ]
+      },
+      {
+        "name": "Egg Drop Soup",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 325
+          },
+          {
+            "label": "Quart",
+            "priceCents": 575
+          }
+        ]
+      },
+      {
+        "name": "Chicken with Noodles Soup",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 325
+          },
+          {
+            "label": "Quart",
+            "priceCents": 575
+          }
+        ]
+      },
+      {
+        "name": "Chicken with Rice Soup",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 325
+          },
+          {
+            "label": "Quart",
+            "priceCents": 575
+          }
+        ]
+      },
+      {
+        "name": "Vegetable Soup",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 325
+          },
+          {
+            "label": "Quart",
+            "priceCents": 575
+          }
+        ]
+      },
+      {
+        "name": "House Special Wonton Soup",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 850
+          }
+        ]
+      },
+      {
+        "name": "Chicken Yat Gaw Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 750
+          }
+        ]
+      },
+      {
+        "name": "Roast Pork Yat Gaw Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 750
+          }
+        ]
+      },
+      {
+        "name": "Beef Yat Gaw Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 775
+          }
+        ]
+      },
+      {
+        "name": "Shrimp Yat Gaw Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 775
+          }
+        ]
+      },
+      {
+        "name": "House Special Yat Gaw Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 850
+          }
+        ]
+      },
+      {
+        "name": "Hot & Sour Soup",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 400
+          },
+          {
+            "label": "Quart",
+            "priceCents": 700
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Lo Mein",
+    "note": "Soft Noodles, Chinese Style",
+    "items": [
+      {
+        "name": "Roast Pork Lo Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 650
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Chicken Lo Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 650
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Shrimp Lo Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 725
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1175
+          }
+        ]
+      },
+      {
+        "name": "Beef Lo Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 725
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1175
+          }
+        ]
+      },
+      {
+        "name": "Lobster Lo Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 825
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1300
+          }
+        ]
+      },
+      {
+        "name": "Vegetable Lo Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 625
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1025
+          }
+        ]
+      },
+      {
+        "name": "House Special Lo Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 825
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1300
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Chow Mein or Chop Suey",
+    "note": "w. White Rice & Fried Noodles",
+    "items": [
+      {
+        "name": "Chicken Chow Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 700
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1150
+          }
+        ]
+      },
+      {
+        "name": "Pork Chow Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 700
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1150
+          }
+        ]
+      },
+      {
+        "name": "Vegetable Chow Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 700
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1150
+          }
+        ]
+      },
+      {
+        "name": "Shrimp Chow Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 725
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1175
+          }
+        ]
+      },
+      {
+        "name": "Beef Chow Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 725
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1175
+          }
+        ]
+      },
+      {
+        "name": "Lobster Chow Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 825
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1300
+          }
+        ]
+      },
+      {
+        "name": "House Chow Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 825
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1300
+          }
+        ]
+      },
+      {
+        "name": "Chicken Chop Suey",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 700
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1150
+          }
+        ]
+      },
+      {
+        "name": "Pork Chop Suey",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 700
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1150
+          }
+        ]
+      },
+      {
+        "name": "Vegetable Chop Suey",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 700
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1150
+          }
+        ]
+      },
+      {
+        "name": "Shrimp Chop Suey",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 725
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1175
+          }
+        ]
+      },
+      {
+        "name": "Beef Chop Suey",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 725
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1175
+          }
+        ]
+      },
+      {
+        "name": "Lobster Chop Suey",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 825
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1300
+          }
+        ]
+      },
+      {
+        "name": "House Chop Suey",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 825
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1300
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Fried Rice",
+    "note": null,
+    "items": [
+      {
+        "name": "Roast Pork Fried Rice",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 500
+          },
+          {
+            "label": "Quart",
+            "priceCents": 900
+          }
+        ]
+      },
+      {
+        "name": "Chicken Fried Rice",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 500
+          },
+          {
+            "label": "Quart",
+            "priceCents": 900
+          }
+        ]
+      },
+      {
+        "name": "Fresh Shrimp Fried Rice",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 600
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1000
+          }
+        ]
+      },
+      {
+        "name": "Beef Fried Rice",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 600
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1000
+          }
+        ]
+      },
+      {
+        "name": "Lobster Fried Rice",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 700
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1150
+          }
+        ]
+      },
+      {
+        "name": "House Special Fried Rice",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 700
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1150
+          }
+        ]
+      },
+      {
+        "name": "Vegetable Fried Rice",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 500
+          },
+          {
+            "label": "Quart",
+            "priceCents": 850
+          }
+        ]
+      },
+      {
+        "name": "Plain Fried Rice (Meatless)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 325
+          },
+          {
+            "label": "Quart",
+            "priceCents": 575
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Beef",
+    "note": "w. White Rice",
+    "items": [
+      {
+        "name": "Pepper Steak with Onion",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1525
+          }
+        ]
+      },
+      {
+        "name": "Beef with Broccoli",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1525
+          }
+        ]
+      },
+      {
+        "name": "Beef with Mushrooms",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1525
+          }
+        ]
+      },
+      {
+        "name": "Beef with Pepper & Tomato",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 950
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1600
+          }
+        ]
+      },
+      {
+        "name": "Beef with Mixed Vegetable",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1525
+          }
+        ]
+      },
+      {
+        "name": "Beef with Oyster Sauce",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1525
+          }
+        ]
+      },
+      {
+        "name": "Beef with Garlic Sauce",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1525
+          }
+        ]
+      },
+      {
+        "name": "Beef with Curry Sauce",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1525
+          }
+        ]
+      },
+      {
+        "name": "Hot & Spicy Beef",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1525
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Chicken",
+    "note": "w. White Rice",
+    "items": [
+      {
+        "name": "Chicken with Broccoli",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 850
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1400
+          }
+        ]
+      },
+      {
+        "name": "Chicken with Black Bean Sauce",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 850
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1400
+          }
+        ]
+      },
+      {
+        "name": "Chicken with Mixed Vegetable",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 850
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1400
+          }
+        ]
+      },
+      {
+        "name": "Moo Goo Gai Pan",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 850
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1400
+          }
+        ]
+      },
+      {
+        "name": "Curry Chicken with Onion",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 850
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1400
+          }
+        ]
+      },
+      {
+        "name": "Chicken with Garlic Sauce",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 850
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1400
+          }
+        ]
+      },
+      {
+        "name": "Hot & Spicy Chicken",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 850
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1400
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Pork",
+    "note": "w. White Rice",
+    "items": [
+      {
+        "name": "Roast Pork with Broccoli",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 850
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1400
+          }
+        ]
+      },
+      {
+        "name": "Roast Pork with Mushrooms",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 850
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1400
+          }
+        ]
+      },
+      {
+        "name": "Roast Pork with Black Bean Sauce",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 850
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1400
+          }
+        ]
+      },
+      {
+        "name": "Roast Pork with Mixed Vegetable",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 850
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1400
+          }
+        ]
+      },
+      {
+        "name": "Roast Pork with Garlic Sauce",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 850
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1400
+          }
+        ]
+      },
+      {
+        "name": "Hot & Spicy Pork",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 850
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1400
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Seafood",
+    "note": "w. White Rice",
+    "items": [
+      {
+        "name": "Plain Lobster Sauce",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 650
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1125
+          }
+        ]
+      },
+      {
+        "name": "Shrimp with Lobster Sauce",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1525
+          }
+        ]
+      },
+      {
+        "name": "Shrimp with Broccoli",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1525
+          }
+        ]
+      },
+      {
+        "name": "Shrimp with Pepper and Tomatoes",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 950
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1600
+          }
+        ]
+      },
+      {
+        "name": "Hot & Spicy Shrimp",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1525
+          }
+        ]
+      },
+      {
+        "name": "Curry Shrimp with Onion",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1525
+          }
+        ]
+      },
+      {
+        "name": "Shrimp with Garlic Sauce",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1525
+          }
+        ]
+      },
+      {
+        "name": "Shrimp with Mixed Vegetable",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1525
+          }
+        ]
+      },
+      {
+        "name": "Lobster, Cantonese Style",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Seasonal Price",
+            "priceCents": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sweet & Sour",
+    "note": "w. White Rice",
+    "items": [
+      {
+        "name": "Sweet & Sour Pork",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 800
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1350
+          }
+        ]
+      },
+      {
+        "name": "Sweet & Sour Chicken",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 800
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1350
+          }
+        ]
+      },
+      {
+        "name": "Sweet & Sour Shrimp",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1525
+          }
+        ]
+      },
+      {
+        "name": "Sweet & Sour Rib Tips",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 900
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1475
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Vegetables",
+    "note": "w. White Rice",
+    "items": [
+      {
+        "name": "Steamed Broccoli",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 675
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Steamed Chinese Vegetable",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 700
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1125
+          }
+        ]
+      },
+      {
+        "name": "Steamed Mixed Vegetable",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 700
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1125
+          }
+        ]
+      },
+      {
+        "name": "Saut\u00e9ed Broccoli",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 675
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Saut\u00e9ed Chinese Vegetable",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 700
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1125
+          }
+        ]
+      },
+      {
+        "name": "Saut\u00e9ed Mixed Vegetable",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 700
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1125
+          }
+        ]
+      },
+      {
+        "name": "Broccoli with Garlic Sauce",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 700
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1125
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Egg Foo Young (3 Pieces)",
+    "note": "w. White Rice & Gravy",
+    "items": [
+      {
+        "name": "Vegetable Egg Foo Young",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 950
+          }
+        ]
+      },
+      {
+        "name": "Roast Pork Egg Foo Young",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 975
+          }
+        ]
+      },
+      {
+        "name": "Chicken Egg Foo Young",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 975
+          }
+        ]
+      },
+      {
+        "name": "Shrimp Egg Foo Young",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1050
+          }
+        ]
+      },
+      {
+        "name": "Beef Egg Foo Young",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1050
+          }
+        ]
+      },
+      {
+        "name": "Lobster Egg Foo Young",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1200
+          }
+        ]
+      },
+      {
+        "name": "Crab Meat Egg Foo Young",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sandwiches",
+    "note": null,
+    "items": [
+      {
+        "name": "Pork Chop Sandwich (2)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 650
+          }
+        ]
+      },
+      {
+        "name": "Whiting Fish Sandwich (2)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 675
+          }
+        ]
+      },
+      {
+        "name": "Chicken Leg Sandwich (2)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 650
+          }
+        ]
+      },
+      {
+        "name": "Boneless Chicken Sandwich (2)",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 700
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Chow Mei Fun",
+    "note": "Rice Noodles",
+    "items": [
+      {
+        "name": "Vegetable Chow Mei Fun",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 675
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Chicken Chow Mei Fun",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 700
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1150
+          }
+        ]
+      },
+      {
+        "name": "Roast Pork Chow Mei Fun",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 700
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1150
+          }
+        ]
+      },
+      {
+        "name": "Beef Chow Mei Fun",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 775
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1200
+          }
+        ]
+      },
+      {
+        "name": "Shrimp Chow Mei Fun",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 775
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1200
+          }
+        ]
+      },
+      {
+        "name": "Singapore Chow Mei Fun",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 850
+          },
+          {
+            "label": "Quart",
+            "priceCents": 1300
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Lunch Specials",
+    "note": "Served w. Pork Fried Rice and Can Soda.",
+    "items": [
+      {
+        "name": "Chicken Chow Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 925
+          }
+        ]
+      },
+      {
+        "name": "Shrimp Chow Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 925
+          }
+        ]
+      },
+      {
+        "name": "Pepper Steak",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1050
+          }
+        ]
+      },
+      {
+        "name": "Roast Pork Egg Foo Young",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1000
+          }
+        ]
+      },
+      {
+        "name": "Chicken Egg Foo Young",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1000
+          }
+        ]
+      },
+      {
+        "name": "General Tso's Chicken",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1050
+          }
+        ]
+      },
+      {
+        "name": "Beef with Broccoli",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1050
+          }
+        ]
+      },
+      {
+        "name": "Shrimp with Broccoli",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1050
+          }
+        ]
+      },
+      {
+        "name": "Pork Lo Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1000
+          }
+        ]
+      },
+      {
+        "name": "Chicken Lo Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1000
+          }
+        ]
+      },
+      {
+        "name": "Chicken with Chinese Vegetable",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1000
+          }
+        ]
+      },
+      {
+        "name": "Chicken with Garlic Sauce",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1025
+          }
+        ]
+      },
+      {
+        "name": "Sweet & Sour Chicken",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1000
+          }
+        ]
+      },
+      {
+        "name": "Bar-B-Q Spare Ribs",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1175
+          }
+        ]
+      },
+      {
+        "name": "Chicken with Black Bean Sauce",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1000
+          }
+        ]
+      },
+      {
+        "name": "Moo Goo Gai Pan",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1000
+          }
+        ]
+      },
+      {
+        "name": "Roast Pork with Chinese Vegetables",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1025
+          }
+        ]
+      },
+      {
+        "name": "Shrimp with Lobster Sauce",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1075
+          }
+        ]
+      },
+      {
+        "name": "Chicken with Broccoli",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1050
+          }
+        ]
+      },
+      {
+        "name": "Beef with Bean Curd",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Kung Po Chicken",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1050
+          }
+        ]
+      },
+      {
+        "name": "Stir Mixed Chinese Vegetables",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 925
+          }
+        ]
+      },
+      {
+        "name": "Shrimp with Chinese Vegetables",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1075
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Chef's Specialties",
+    "note": "w. White Rice.",
+    "items": [
+      {
+        "name": "General Tso's Chicken",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 850
+          }
+        ]
+      },
+      {
+        "name": "Sesame Chicken",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 850
+          }
+        ]
+      },
+      {
+        "name": "Orange Chicken",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 850
+          }
+        ]
+      },
+      {
+        "name": "Shrimps with Hot Chili Sauce",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 925
+          }
+        ]
+      },
+      {
+        "name": "Beef with Scallions",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 925
+          }
+        ]
+      },
+      {
+        "name": "Hot & Spicy Shredded Beef",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 925
+          }
+        ]
+      },
+      {
+        "name": "Chicken with Garlic Sauce",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 925
+          }
+        ]
+      },
+      {
+        "name": "Szechuan Shrimp",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 975
+          }
+        ]
+      },
+      {
+        "name": "Happy Family",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1650
+          }
+        ]
+      },
+      {
+        "name": "Seafood Delight",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1650
+          }
+        ]
+      },
+      {
+        "name": "Sesame Shrimp",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Sesame Beef",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Szechuan Chicken",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 975
+          }
+        ]
+      },
+      {
+        "name": "Subgum Wonton",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1650
+          }
+        ]
+      },
+      {
+        "name": "Four Seasons",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1650
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Combination Plates",
+    "note": "Served w. Egg Roll & Roast Pork Fried Rice.",
+    "items": [
+      {
+        "name": "Chicken Chow Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 950
+          }
+        ]
+      },
+      {
+        "name": "Pork Chow Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 950
+          }
+        ]
+      },
+      {
+        "name": "Shrimp Chow Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 975
+          }
+        ]
+      },
+      {
+        "name": "Beef Chow Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 975
+          }
+        ]
+      },
+      {
+        "name": "Bar-B-Q Spare Ribs",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1225
+          }
+        ]
+      },
+      {
+        "name": "Roast Pork with Broccoli",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Shrimp with Lobster Sauce",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1125
+          }
+        ]
+      },
+      {
+        "name": "Pepper Steak with Onion",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1125
+          }
+        ]
+      },
+      {
+        "name": "Roast Pork with Chinese Vegetable",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Beef with Broccoli",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1125
+          }
+        ]
+      },
+      {
+        "name": "Beef Lo Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1075
+          }
+        ]
+      },
+      {
+        "name": "Sweet & Sour Chicken",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1050
+          }
+        ]
+      },
+      {
+        "name": "Chicken with Garlic Sauce",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "General Tso's Chicken",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1125
+          }
+        ]
+      },
+      {
+        "name": "Moo Goo Gai Pan",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Roast Pork Lo Mein",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1050
+          }
+        ]
+      },
+      {
+        "name": "Shrimp with Broccoli",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1125
+          }
+        ]
+      },
+      {
+        "name": "Beef with Bean Curd",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1200
+          }
+        ]
+      },
+      {
+        "name": "Kung Po Chicken",
+        "isSpicy": true,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1125
+          }
+        ]
+      },
+      {
+        "name": "Chicken with Broccoli",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Stir Mixed Chinese Vegetables",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1025
+          }
+        ]
+      },
+      {
+        "name": "Shrimp with Chinese Vegetables",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1125
+          }
+        ]
+      },
+      {
+        "name": "Chicken with Black Bean Sauce",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Roast Pork Egg Foo Young",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Chicken Egg Foo Young",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1100
+          }
+        ]
+      },
+      {
+        "name": "Beef Egg Foo Young",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1125
+          }
+        ]
+      },
+      {
+        "name": "Shrimp Egg Foo Young",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 1125
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Extras",
+    "note": null,
+    "items": [
+      {
+        "name": "Extra White Rice",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 200
+          },
+          {
+            "label": "Quart",
+            "priceCents": 350
+          }
+        ]
+      },
+      {
+        "name": "White Rice and Gravy",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": "Pint",
+            "priceCents": 250
+          },
+          {
+            "label": "Quart",
+            "priceCents": 400
+          }
+        ]
+      },
+      {
+        "name": "Extra Noodles",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 50
+          }
+        ]
+      },
+      {
+        "name": "Fortune Cookies",
+        "isSpicy": false,
+        "prices": [
+          {
+            "label": null,
+            "priceCents": 50
+          }
+        ]
+      }
+    ]
+  }
+]

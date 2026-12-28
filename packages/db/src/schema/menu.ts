@@ -4,6 +4,7 @@ import { boolean, check, integer, pgTable, serial, text } from "drizzle-orm/pg-c
 export const menuCategory = pgTable("menu_category", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
+  note: text("note"),
 });
 
 export const menuItem = pgTable("menu_item", {
@@ -23,7 +24,12 @@ export const menuItemPrice = pgTable(
       .notNull()
       .references(() => menuItem.id),
     label: text("label"),
-    priceCents: integer("price_cents").notNull(),
+    priceCents: integer("price_cents"),
   },
-  (table) => [check("menu_item_price_amount_nonnegative", sql`${table.priceCents} >= 0`)],
+  (table) => [
+    check(
+      "menu_item_price_has_price_or_seasonal",
+      sql`${table.priceCents} > 0 OR ${table.label} = 'Seasonal Price'`,
+    ),
+  ],
 );
