@@ -7,6 +7,7 @@ export let adminUsers: Array<{
   id: string;
   name: string;
 }> = [];
+export let menu: unknown[] = [];
 
 export function setSession(next: typeof session) {
   session = next;
@@ -14,6 +15,10 @@ export function setSession(next: typeof session) {
 
 export function setAdminUsers(next: typeof adminUsers) {
   adminUsers = next;
+}
+
+export function setMenu(next: typeof menu) {
+  menu = next;
 }
 
 export const handlers = [
@@ -25,5 +30,8 @@ export const handlers = [
   }),
   http.get(`${API_URL}/admin/users`, () => {
     return HttpResponse.json(adminUsers);
+  }),
+  http.get(`${API_URL}/menu`, () => {
+    return HttpResponse.json(menu);
   }),
 ];

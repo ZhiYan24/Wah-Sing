@@ -20,7 +20,9 @@ export const testDb = drizzle({ client: pglite });
 await migrate(testDb, { migrationsFolder });
 
 export async function resetDb() {
-  await testDb.execute(sql`TRUNCATE TABLE "session", "account", "verification", "user" CASCADE`);
+  await testDb.execute(
+    sql`TRUNCATE TABLE "menu_item_price", "menu_item", "menu_category", "session", "account", "verification", "user" RESTART IDENTITY CASCADE`,
+  );
 }
 
 export async function seedUser(opts: {
