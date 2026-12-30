@@ -22,7 +22,7 @@ describe("GET /menu", () => {
 
     const [wings] = await testDb
       .insert(menuItem)
-      .values({ categoryId: house.id, name: "Fried Chicken Wings (4)", isSpicy: false })
+      .values({ categoryId: house.id, name: "Fried Chicken Wings", isSpicy: false })
       .returning();
     const [hotSoup] = await testDb
       .insert(menuItem)
@@ -50,7 +50,7 @@ describe("GET /menu", () => {
         items: [
           {
             id: wings.id,
-            name: "Fried Chicken Wings (4)",
+            name: "Fried Chicken Wings",
             isSpicy: false,
             prices: [
               { id: expect.any(Number), label: "(No Side)", priceCents: 675 },

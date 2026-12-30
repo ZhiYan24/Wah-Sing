@@ -13,7 +13,7 @@ const menu = [
     items: [
       {
         id: 1,
-        name: "Fried Chicken Wings (4)",
+        name: "Fried Chicken Wings",
         isSpicy: false,
         prices: [
           { id: 1, label: "(No Side)", priceCents: 675 },
@@ -72,7 +72,7 @@ describe("menu homepage", () => {
     await renderApp("/");
 
     expect(await screen.findByRole("heading", { name: "Welcome to WAH SING" })).toBeDefined();
-    expect(await screen.findByText("Fried Chicken Wings (4)")).toBeDefined();
+    expect(await screen.findByText("Fried Chicken Wings")).toBeDefined();
     expect(screen.getByText("WAH SING")).toBeDefined();
     expect(screen.queryByText("WahSing")).toBeNull();
     expect(screen.getAllByRole("button", { name: "Show details" })).toHaveLength(2);
@@ -87,14 +87,14 @@ describe("menu homepage", () => {
     await renderApp("/");
     const user = userEvent.setup();
 
-    await user.click(await screen.findByRole("button", { name: "Add Fried Chicken Wings (4)" }));
+    await user.click(await screen.findByRole("button", { name: "Add Fried Chicken Wings" }));
     expect(screen.getByRole("dialog")).toBeDefined();
     expect(screen.getByText("(No Side)")).toBeDefined();
 
     await user.click(screen.getByRole("radio", { name: "w. French Fries $9.00" }));
     await user.click(screen.getByRole("button", { name: "Add to Cart" }));
     const status = await screen.findByRole("status");
-    expect(status.textContent).toBe("Fried Chicken Wings (4) w. French Fries added to cart.");
+    expect(status.textContent).toBe("Fried Chicken Wings w. French Fries added to cart.");
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).toBeNull();
     });
