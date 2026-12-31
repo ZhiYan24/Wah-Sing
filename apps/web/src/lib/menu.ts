@@ -31,3 +31,29 @@ export function priceAmount(price: { priceCents: number | null }) {
   }
   return formatCents(price.priceCents);
 }
+
+export function filterMenu(categories: MenuCategory[], query: string) {
+  const keyword = query.trim().toLowerCase();
+  if (!keyword) {
+    return categories;
+  }
+
+  return categories.flatMap((category) => {
+    const categoryMatches = category.name.toLowerCase().includes(keyword);
+    const items = categoryMatches
+      ? category.items
+      : category.items.filter((item) => itemMatchesKeyword(item, keyword));
+    return items.length > 0 ? [{ ...category, items }] : [];
+  });
+}
+
+function itemMatchesKeyword(item: MenuItem, keyword: string) {
+  if (item.name.toLowerCase().includes(keyword)) {
+    return true;
+  }
+  return item.isSpicy && isSpicyKeyword(keyword);
+}
+
+function isSpicyKeyword(keyword: string) {
+  return keyword === "spicy" || keyword === "hot and spicy" || keyword === "hot & spicy";
+}

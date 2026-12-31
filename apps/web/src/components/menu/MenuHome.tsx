@@ -1,18 +1,29 @@
 import { Link } from "@tanstack/react-router";
-import { Plus } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Plus, Search } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useCart } from "@/components/cart/CartProvider";
 import { ItemSheet, SpicyMark } from "@/components/menu/ItemSheet";
 import { RestaurantHeader } from "@/components/menu/RestaurantHeader";
 import { $api } from "@/lib/apiClient";
-import { rowPriceText, type MenuCategory, type MenuItem, type MenuItemPrice } from "@/lib/menu";
+import {
+  filterMenu,
+  rowPriceText,
+  type MenuCategory,
+  type MenuItem,
+  type MenuItemPrice,
+} from "@/lib/menu";
 
 const HEADER_AND_NAV = 108;
 
 export function MenuHome() {
   const cart = useCart();
   const { data: categories, isPending, isError } = $api.useQuery("get", "/menu");
+  const [query, setQuery] = useState("");
+  const visibleCategories = useMemo(
+    () => (categories ? filterMenu(categories, query) : undefined),
+    [categories, query],
+  );
   const [activeId, setActiveId] = useState<number | null>(null);
   const [selected, setSelected] = useState<{ item: MenuItem; categoryName: string } | null>(null);
   const [addedName, setAddedName] = useState<string | null>(null);
@@ -24,18 +35,27 @@ export function MenuHome() {
   const scrollLockCleanup = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    if (!categories?.length) {
+    if (!visibleCategories?.length) {
+      setActiveId(null);
       return;
     }
-    setActiveId((current) => current ?? categories[0]?.id ?? null);
-  }, [categories]);
+    setActiveId((current) =>
+      visibleCategories.some((category) => category.id === current)
+        ? current
+        : (visibleCategories[0]?.id ?? null),
+    );
+  }, [visibleCategories]);
 
   useEffect(() => {
-    if (!categories?.length) {
+    document.querySelector("main")?.scrollTo({ top: 0 });
+  }, [query]);
+
+  useEffect(() => {
+    if (!visibleCategories?.length) {
       return;
     }
 
-    const menu = categories;
+    const menu = visibleCategories;
 
     function onScroll() {
       const sentinel = navSentinelRef.current;
@@ -62,7 +82,7 @@ export function MenuHome() {
     scroller?.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => scroller?.removeEventListener("scroll", onScroll);
-  }, [categories]);
+  }, [visibleCategories]);
 
   useEffect(() => {
     if (activeId == null || !navRef.current) {
@@ -128,8 +148,22 @@ export function MenuHome() {
       <section className="bg-white px-4 py-4">
         <h1 className="text-xl font-semibold">Welcome to WAH SING</h1>
         <p className="mt-1 text-sm text-neutral-600">Browse our menu and order your favorites.</p>
+        <label className="relative mt-3 block">
+          <span className="sr-only">Search menu</span>
+          <Search
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-neutral-500"
+            aria-hidden
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search menu"
+            className="h-11 w-full rounded-md border border-[#DDDDDD] bg-white pr-3 pl-9 text-sm outline-none focus:border-[#A51F24]"
+          />
+        </label>
       </section>
-      {categories && categories.length > 0 && (
+      {visibleCategories && visibleCategories.length > 0 && (
         <>
           <div ref={navSentinelRef} />
           {navPinned && <div className="h-[49px]" aria-hidden />}
@@ -142,7 +176,7 @@ export function MenuHome() {
               ref={navRef}
               className="flex gap-5 overflow-x-auto px-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {categories.map((category) => {
+              {visibleCategories.map((category) => {
                 const active = category.id === activeId;
                 return (
                   <button
@@ -165,7 +199,10 @@ export function MenuHome() {
       <div className="px-4 pb-28">
         {isPending && <p className="py-8 text-sm text-neutral-600">Loading menu…</p>}
         {isError && <p className="py-8 text-sm text-[#A51F24]">The menu could not be loaded.</p>}
-        {categories?.map((category) => (
+        {query.trim() && visibleCategories?.length === 0 && (
+          <p className="py-8 text-sm text-neutral-600">No items match your search.</p>
+        )}
+        {visibleCategories?.map((category) => (
           <section
             key={category.id}
             ref={(node) => {

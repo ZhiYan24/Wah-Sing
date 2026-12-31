@@ -353,7 +353,7 @@
       },
       {
         "name": "Chicken Wings with Garlic Sauce",
-        "isSpicy": false,
+        "isSpicy": true,
         "prices": [
           {
             "label": "(No Side)",
@@ -1511,7 +1511,7 @@
       },
       {
         "name": "House Special Wonton Soup",
-        "isSpicy": false,
+        "isSpicy": true,
         "prices": [
           {
             "label": null,
@@ -1571,7 +1571,7 @@
       },
       {
         "name": "Hot & Sour Soup",
-        "isSpicy": false,
+        "isSpicy": true,
         "prices": [
           {
             "label": "Pint",
@@ -4499,7 +4499,7 @@
       },
       {
         "name": "Beef with Garlic Sauce",
-        "isSpicy": false,
+        "isSpicy": true,
         "prices": [
           {
             "label": "Pint Normal (w. White Rice)",
@@ -4633,7 +4633,7 @@
       },
       {
         "name": "Beef with Curry Sauce",
-        "isSpicy": false,
+        "isSpicy": true,
         "prices": [
           {
             "label": "Pint Normal (w. White Rice)",
@@ -4767,7 +4767,7 @@
       },
       {
         "name": "Hot & Spicy Beef",
-        "isSpicy": false,
+        "isSpicy": true,
         "prices": [
           {
             "label": "Pint Normal (w. White Rice)",
@@ -5443,7 +5443,7 @@
       },
       {
         "name": "Curry Chicken with Onion",
-        "isSpicy": false,
+        "isSpicy": true,
         "prices": [
           {
             "label": "Pint Normal (w. White Rice)",
@@ -5577,7 +5577,7 @@
       },
       {
         "name": "Chicken with Garlic Sauce",
-        "isSpicy": false,
+        "isSpicy": true,
         "prices": [
           {
             "label": "Pint Normal (w. White Rice)",
@@ -5711,7 +5711,7 @@
       },
       {
         "name": "Hot & Spicy Chicken",
-        "isSpicy": false,
+        "isSpicy": true,
         "prices": [
           {
             "label": "Pint Normal (w. White Rice)",
@@ -6387,7 +6387,7 @@
       },
       {
         "name": "Roast Pork with Garlic Sauce",
-        "isSpicy": false,
+        "isSpicy": true,
         "prices": [
           {
             "label": "Pint Normal (w. White Rice)",
@@ -6521,7 +6521,7 @@
       },
       {
         "name": "Hot & Spicy Pork",
-        "isSpicy": false,
+        "isSpicy": true,
         "prices": [
           {
             "label": "Pint Normal (w. White Rice)",
@@ -7197,7 +7197,7 @@
       },
       {
         "name": "Hot & Spicy Shrimp",
-        "isSpicy": false,
+        "isSpicy": true,
         "prices": [
           {
             "label": "Pint Normal (w. White Rice)",
@@ -7331,7 +7331,7 @@
       },
       {
         "name": "Curry Shrimp with Onion",
-        "isSpicy": false,
+        "isSpicy": true,
         "prices": [
           {
             "label": "Pint Normal (w. White Rice)",
@@ -7465,7 +7465,7 @@
       },
       {
         "name": "Shrimp with Garlic Sauce",
-        "isSpicy": false,
+        "isSpicy": true,
         "prices": [
           {
             "label": "Pint Normal (w. White Rice)",

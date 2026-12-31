@@ -138,4 +138,45 @@ describe("menu homepage", () => {
     const addButton = screen.getByRole("button", { name: "Add to Cart" });
     expect(addButton).toHaveProperty("disabled", true);
   });
+
+  it("filters the menu by keyword", async () => {
+    setMenu(menu);
+    await renderApp("/");
+    const user = userEvent.setup();
+
+    const search = await screen.findByRole("searchbox", { name: "Search menu" });
+    const houseSpecial = await screen.findByRole("button", { name: "House Special" });
+    expect(
+      screen.getByRole("heading", { name: "Welcome to WAH SING" }).compareDocumentPosition(search),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(search.compareDocumentPosition(houseSpecial)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+
+    await user.type(search, "shrimp");
+    expect(screen.getByText("Shrimp Egg Roll")).toBeDefined();
+    expect(screen.queryByText("Fried Chicken Wings")).toBeNull();
+    expect(screen.queryByRole("button", { name: "House Special" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Appetizers" })).toBeDefined();
+
+    await user.clear(search);
+    await user.type(search, "soup");
+    expect(screen.getByText("Hot and Sour Soup")).toBeDefined();
+    expect(screen.getByRole("button", { name: "Soup" })).toBeDefined();
+
+    await user.clear(search);
+    await user.type(search, "spicy");
+    expect(screen.getByText("Hot and Sour Soup")).toBeDefined();
+    expect(screen.getByLabelText("Hot and spicy")).toBeDefined();
+    expect(screen.queryByText("Fried Chicken Wings")).toBeNull();
+    expect(screen.queryByText("Shrimp Egg Roll")).toBeNull();
+    expect(screen.getByRole("button", { name: "Soup" })).toBeDefined();
+
+    await user.clear(search);
+    await user.type(search, "pizza");
+    expect(screen.getByText("No items match your search.")).toBeDefined();
+    expect(screen.queryByText("Shrimp Egg Roll")).toBeNull();
+
+    await user.clear(search);
+    expect(await screen.findByText("Fried Chicken Wings")).toBeDefined();
+    expect(screen.getByRole("button", { name: "House Special" })).toBeDefined();
+  });
 });
