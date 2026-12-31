@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { useCart } from "@/components/cart/CartProvider";
 import { ItemSheet, SpicyMark } from "@/components/menu/ItemSheet";
 import { RestaurantHeader } from "@/components/menu/RestaurantHeader";
 import { $api } from "@/lib/apiClient";
@@ -10,9 +11,10 @@ import { rowPriceText, type MenuCategory, type MenuItem, type MenuItemPrice } fr
 const HEADER_AND_NAV = 108;
 
 export function MenuHome() {
+  const cart = useCart();
   const { data: categories, isPending, isError } = $api.useQuery("get", "/menu");
   const [activeId, setActiveId] = useState<number | null>(null);
-  const [selected, setSelected] = useState<MenuItem | null>(null);
+  const [selected, setSelected] = useState<{ item: MenuItem; categoryName: string } | null>(null);
   const [addedName, setAddedName] = useState<string | null>(null);
   const [navPinned, setNavPinned] = useState(false);
   const sectionRefs = useRef(new Map<number, HTMLElement>());
@@ -193,7 +195,7 @@ export function MenuHome() {
                         <button
                           type="button"
                           className={`mt-1 text-sm ${priceText === "Show details" ? "text-[#A51F24]" : "text-[#252525]"}`}
-                          onClick={() => setSelected(item)}
+                          onClick={() => setSelected({ item, categoryName: category.name })}
                         >
                           {priceText}
                         </button>
@@ -204,7 +206,7 @@ export function MenuHome() {
                         type="button"
                         className="absolute -right-1 -bottom-1 flex size-7 items-center justify-center rounded-full bg-[#A51F24] text-white"
                         aria-label={`Add ${item.name}`}
-                        onClick={() => setSelected(item)}
+                        onClick={() => setSelected({ item, categoryName: category.name })}
                       >
                         <Plus className="size-4" aria-hidden />
                       </button>
@@ -225,17 +227,21 @@ export function MenuHome() {
         </p>
       )}
       <Link
-        to="/confirmation"
+        to="/cart"
         className="fixed bottom-5 left-1/2 z-20 -translate-x-1/2 rounded-full bg-[#A51F24] px-6 py-3 text-sm font-medium text-white"
       >
-        Checkout
+        Check Cart
       </Link>
       {selected && (
         <ItemSheet
-          key={selected.id}
-          item={selected}
+          key={selected.item.id}
+          item={selected.item}
+          showPreparation={selected.categoryName !== "Extras"}
           onClose={() => setSelected(null)}
-          onAdd={(item, price) => setAddedName(addedToCartName(item, price))}
+          onAdd={(item, price, quantity, instructions, preparation) => {
+            cart.addItem(item, price, quantity, instructions, selected.categoryName, preparation);
+            setAddedName(addedToCartName(item, price));
+          }}
         />
       )}
     </div>

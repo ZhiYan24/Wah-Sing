@@ -1,9 +1,10 @@
-import { TanStackDevtools } from "@tanstack/react-devtools";
+// import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
-import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
+// import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import { createRootRouteWithContext, Outlet, useRouterState } from "@tanstack/react-router";
-import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+// import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
+import { CartProvider } from "@/components/cart/CartProvider";
 import { NavBar } from "@/components/NavBar.tsx";
 import { PostHogIdentify } from "@/components/PostHogIdentify";
 import { MyToastContainer } from "@/components/ToastContainer";
@@ -15,32 +16,34 @@ interface MyRouterContext {
 
 function RootLayout() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const customerPage = pathname === "/" || pathname === "/confirmation";
+  const customerPage = pathname === "/" || pathname === "/cart" || pathname === "/confirmation";
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden">
-      <PostHogIdentify />
-      {!customerPage && <NavBar />}
-      <main className="flex min-h-0 flex-1 flex-col overflow-auto">
-        <Outlet />
-      </main>
-      <MyToastContainer />
-      <TanStackDevtools
-        config={{
-          position: "bottom-right",
-        }}
-        plugins={[
-          {
-            name: "Tanstack Router",
-            render: <TanStackRouterDevtoolsPanel />,
-          },
-          {
-            name: "Tanstack Query",
-            render: <ReactQueryDevtoolsPanel />,
-          },
-        ]}
-      />
-    </div>
+    <CartProvider>
+      <div className="flex h-dvh flex-col overflow-hidden">
+        <PostHogIdentify />
+        {!customerPage && <NavBar />}
+        <main className="flex min-h-0 flex-1 flex-col overflow-auto">
+          <Outlet />
+        </main>
+        <MyToastContainer />
+        {/* <TanStackDevtools
+          config={{
+            position: "bottom-right",
+          }}
+          plugins={[
+            {
+              name: "Tanstack Router",
+              render: <TanStackRouterDevtoolsPanel />,
+            },
+            {
+              name: "Tanstack Query",
+              render: <ReactQueryDevtoolsPanel />,
+            },
+          ]}
+        /> */}
+      </div>
+    </CartProvider>
   );
 }
 

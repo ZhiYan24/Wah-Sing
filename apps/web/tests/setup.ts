@@ -29,6 +29,8 @@ beforeEach(() => {
   setSession(null);
   setAdminUsers([]);
   setMenu([]);
+  localStorage.clear();
+  sessionStorage.clear();
 });
 
 afterEach(() => {

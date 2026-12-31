@@ -8,6 +8,9 @@ import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  server: {
+    host: true,
+  },
   plugins: [
     devtools(),
     tanstackRouter({

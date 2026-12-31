@@ -2,9 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { ShoppingCart, User } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { useCart } from "@/components/cart/CartProvider";
 import { signIn, signOut, useSession } from "@/lib/authClient";
 
 export function RestaurantHeader() {
+  const { itemCount } = useCart();
   const { data: auth } = useSession();
   const user = auth?.user;
   const [open, setOpen] = useState(false);
@@ -75,9 +77,20 @@ export function RestaurantHeader() {
             </div>
           )}
         </div>
-        <button type="button" className="rounded-full p-2" aria-label="Cart">
+        <Link
+          to="/cart"
+          className="relative rounded-full p-2"
+          aria-label={
+            itemCount > 0 ? `Cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}` : "Cart"
+          }
+        >
           <ShoppingCart className="size-5" aria-hidden />
-        </button>
+          {itemCount > 0 && (
+            <span className="absolute top-0.5 right-0 flex min-w-4 items-center justify-center rounded-full bg-[#A51F24] px-1 text-[10px] leading-4 font-semibold text-white">
+              {itemCount}
+            </span>
+          )}
+        </Link>
       </div>
     </header>
   );

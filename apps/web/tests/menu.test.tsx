@@ -64,6 +64,19 @@ const menu = [
       },
     ],
   },
+  {
+    id: 5,
+    name: "Extras",
+    note: null,
+    items: [
+      {
+        id: 5,
+        name: "Fortune Cookies",
+        isSpicy: false,
+        prices: [{ id: 7, label: null, priceCents: 50 }],
+      },
+    ],
+  },
 ];
 
 describe("menu homepage", () => {
@@ -90,14 +103,30 @@ describe("menu homepage", () => {
     await user.click(await screen.findByRole("button", { name: "Add Fried Chicken Wings" }));
     expect(screen.getByRole("dialog")).toBeDefined();
     expect(screen.getByText("(No Side)")).toBeDefined();
+    expect(screen.getByRole("radio", { name: "Regular" })).toHaveProperty("checked", true);
+    expect(screen.getByRole("radio", { name: "Soft" })).toBeDefined();
+    expect(screen.getByRole("radio", { name: "Well done" })).toBeDefined();
 
     await user.click(screen.getByRole("radio", { name: "w. French Fries $9.00" }));
     await user.click(screen.getByRole("button", { name: "Add to Cart" }));
     const status = await screen.findByRole("status");
     expect(status.textContent).toBe("Fried Chicken Wings w. French Fries added to cart.");
+    expect(screen.getByRole("link", { name: "Cart, 1 item" })).toBeDefined();
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).toBeNull();
     });
+  });
+
+  it("hides preparation choices for extras", async () => {
+    setMenu(menu);
+    await renderApp("/");
+    const user = userEvent.setup();
+
+    await user.click(await screen.findByRole("button", { name: "Add Fortune Cookies" }));
+    expect(screen.getByRole("dialog")).toBeDefined();
+    expect(screen.queryByRole("radio", { name: "Soft" })).toBeNull();
+    expect(screen.queryByRole("radio", { name: "Regular" })).toBeNull();
+    expect(screen.queryByRole("radio", { name: "Well done" })).toBeNull();
   });
 
   it("keeps a seasonal item from being added", async () => {
