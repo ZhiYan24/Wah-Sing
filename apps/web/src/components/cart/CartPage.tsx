@@ -13,10 +13,13 @@ import {
   selectedPrice,
   type CartLine,
 } from "@/lib/cart";
+import { useLanguage } from "@/lib/language";
 import { formatCents } from "@/lib/menu";
+import { translateItemName, translatePreparation, translatePriceLabel } from "@/lib/translate";
 
 export function CartPage() {
   const cart = useCart();
+  const { language, t } = useLanguage();
   const navigate = useNavigate();
   const [editing, setEditing] = useState<CartLine | null>(null);
   const [removing, setRemoving] = useState<CartLine | null>(null);
@@ -28,17 +31,23 @@ export function CartPage() {
       await cart.placeOrder();
       await navigate({ to: "/confirmation" });
     } catch {
-      setError("The order could not be placed. Please try again.");
+      setError(t("placeOrderError"));
     }
   }
 
   return (
     <div className="min-h-full bg-white text-[#252525]">
       <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-[#DDDDDD] bg-white px-2">
-        <Link to="/" className="flex size-10 items-center justify-center" aria-label="Back to menu">
+        <Link
+          to="/"
+          className="flex size-10 items-center justify-center"
+          aria-label={t("backToMenu")}
+        >
           <ArrowLeft className="size-5" aria-hidden />
         </Link>
-        <h1 className="absolute left-1/2 -translate-x-1/2 text-base font-semibold">My Cart</h1>
+        <h1 className="absolute left-1/2 -translate-x-1/2 text-base font-semibold">
+          {t("myCart")}
+        </h1>
         <div className="size-10" aria-hidden />
       </header>
       <div className="h-14" aria-hidden />
@@ -66,7 +75,7 @@ export function CartPage() {
           </ul>
           <section className="mt-6">
             <div className="flex items-center justify-between text-lg font-bold">
-              <span>Total</span>
+              <span>{t("total")}</span>
               <span>{formatCents(cart.subtotalCents)}</span>
             </div>
             {error && <p className="mt-3 text-sm text-[#A51F24]">{error}</p>}
@@ -75,7 +84,7 @@ export function CartPage() {
               className="mt-4 h-12 w-full rounded-md bg-[#A51F24] text-base font-medium text-white"
               onClick={() => void placeOrder()}
             >
-              Place Order
+              {t("placeOrder")}
             </button>
           </section>
         </div>
@@ -97,7 +106,7 @@ export function CartPage() {
       )}
       {removing && (
         <RemoveDialog
-          itemName={removing.name}
+          itemName={translateItemName(removing.name, language)}
           onCancel={() => setRemoving(null)}
           onConfirm={() => {
             cart.removeLine(removing.id);
@@ -122,8 +131,14 @@ function CartItemRow({
   onEdit: () => void;
   onRemove: () => void;
 }) {
+  const { language, t } = useLanguage();
   const price = selectedPrice(line);
-  const details = [price?.label, displayedPreparation(line)].filter(Boolean);
+  const itemName = translateItemName(line.name, language);
+  const preparation = displayedPreparation(line);
+  const details = [
+    translatePriceLabel(price?.label ?? null, language),
+    preparation ? translatePreparation(preparation, language) : null,
+  ].filter(Boolean);
 
   return (
     <li className="flex gap-3 border-b border-[#DDDDDD] py-4">
@@ -131,7 +146,7 @@ function CartItemRow({
       <div className="min-w-0 flex-1">
         <p className="font-medium">
           <span className="inline-flex items-center gap-1.5">
-            {line.name}
+            {itemName}
             {line.isSpicy && <SpicyMark />}
           </span>
         </p>
@@ -146,7 +161,7 @@ function CartItemRow({
           <button
             type="button"
             className="flex size-7 items-center justify-center rounded border border-[#DDDDDD] text-[#252525] active:border-[#A51F24] active:text-[#A51F24]"
-            aria-label={`Decrease quantity of ${line.name}`}
+            aria-label={t("decreaseQtyOf", { name: itemName })}
             onClick={onDecrease}
           >
             <Minus className="size-3.5" aria-hidden />
@@ -155,7 +170,7 @@ function CartItemRow({
           <button
             type="button"
             className="flex size-7 items-center justify-center rounded border border-[#DDDDDD] text-[#252525] active:border-[#A51F24] active:text-[#A51F24]"
-            aria-label={`Increase quantity of ${line.name}`}
+            aria-label={t("increaseQtyOf", { name: itemName })}
             onClick={onIncrease}
           >
             <Plus className="size-3.5" aria-hidden />
@@ -163,10 +178,10 @@ function CartItemRow({
         </div>
         <div className="mt-2 flex gap-4 text-sm">
           <button type="button" className="text-[#252525] active:text-[#A51F24]" onClick={onEdit}>
-            Edit
+            {t("edit")}
           </button>
           <button type="button" className="text-[#252525] active:text-[#A51F24]" onClick={onRemove}>
-            Remove
+            {t("remove")}
           </button>
         </div>
       </div>
@@ -176,16 +191,17 @@ function CartItemRow({
 }
 
 function EmptyCart() {
+  const { t } = useLanguage();
   return (
     <div className="flex min-h-[calc(100dvh-3.5rem)] flex-col items-center justify-center px-6 text-center">
       <ShoppingCart className="size-12 text-neutral-400" aria-hidden />
-      <h2 className="mt-4 text-lg font-semibold">Your cart is empty</h2>
-      <p className="mt-2 text-sm text-neutral-600">Browse our menu and add something delicious!</p>
+      <h2 className="mt-4 text-lg font-semibold">{t("emptyCart")}</h2>
+      <p className="mt-2 text-sm text-neutral-600">{t("emptyCartBody")}</p>
       <Link
         to="/"
         className="mt-6 inline-flex h-11 items-center rounded-md bg-[#A51F24] px-5 text-sm font-medium text-white"
       >
-        Browse Menu
+        {t("browseMenu")}
       </Link>
     </div>
   );
@@ -200,12 +216,13 @@ function RemoveDialog({
   onCancel: () => void;
   onConfirm: () => void;
 }) {
+  const { t } = useLanguage();
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center px-6">
       <button
         type="button"
         className="absolute inset-0 bg-black/40"
-        aria-label="Cancel remove"
+        aria-label={t("cancelRemove")}
         onClick={onCancel}
       />
       <div
@@ -215,21 +232,19 @@ function RemoveDialog({
         className="relative w-full max-w-sm rounded-xl bg-white p-5 shadow-2xl"
       >
         <h2 id="remove-item-title" className="text-base font-semibold">
-          Remove item
+          {t("removeItem")}
         </h2>
-        <p className="mt-2 text-sm text-neutral-600">
-          Are you sure you want to remove {itemName} from your cart?
-        </p>
+        <p className="mt-2 text-sm text-neutral-600">{t("removeConfirm", { name: itemName })}</p>
         <div className="mt-5 flex justify-end gap-3">
           <button type="button" className="px-3 py-2 text-sm" onClick={onCancel}>
-            Cancel
+            {t("cancel")}
           </button>
           <button
             type="button"
             className="rounded-md bg-[#A51F24] px-3 py-2 text-sm font-medium text-white"
             onClick={onConfirm}
           >
-            Remove
+            {t("remove")}
           </button>
         </div>
       </div>

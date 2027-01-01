@@ -31,6 +31,7 @@ beforeEach(() => {
   setMenu([]);
   localStorage.clear();
   sessionStorage.clear();
+  document.documentElement.lang = "en";
 });
 
 afterEach(() => {

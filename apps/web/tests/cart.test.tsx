@@ -195,4 +195,28 @@ describe("cart page", () => {
     expect(await screen.findByRole("heading", { name: "My Cart" })).toBeDefined();
     expect(screen.queryByRole("heading", { name: "Order Confirmation" })).toBeNull();
   });
+
+  it("follows the visit language on the cart and confirmation pages", async () => {
+    setMenu(menu);
+    await renderApp("/");
+    const user = userEvent.setup();
+
+    await addWings(user);
+    await user.click(screen.getByRole("button", { name: "Language" }));
+    await user.click(screen.getByRole("button", { name: "繁體中文" }));
+    await user.click(screen.getByRole("link", { name: "查看購物車" }));
+
+    expect(await screen.findByRole("heading", { name: "購物車" })).toBeDefined();
+    expect(screen.queryByRole("button", { name: "語言" })).toBeNull();
+    expect(screen.getByText("炸雞翅")).toBeDefined();
+    expect(screen.getByText("附贈薯條 · 正常")).toBeDefined();
+    expect(screen.queryByText("Fried Chicken Wings")).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "下單" }));
+    expect(await screen.findByRole("heading", { name: "訂單確認" })).toBeDefined();
+    expect(screen.getByText("華新")).toBeDefined();
+    expect(screen.getByRole("button", { name: "語言" })).toBeDefined();
+    expect(screen.getByText("您的訂單已送出。")).toBeDefined();
+    expect(screen.getByText("合計 $9.25")).toBeDefined();
+  });
 });

@@ -1,5 +1,8 @@
 import type { components } from "@wahsing/server/build/swagger";
 
+import { isSpicySearch, translateCategoryName, translateItemName } from "@/lib/translate";
+import type { Language } from "@/lib/uiText";
+
 export type MenuCategory = components["schemas"]["MenuCategoryResponse"];
 export type MenuItem = components["schemas"]["MenuItemResponse"];
 export type MenuItemPrice = components["schemas"]["MenuItemPriceResponse"];
@@ -32,28 +35,29 @@ export function priceAmount(price: { priceCents: number | null }) {
   return formatCents(price.priceCents);
 }
 
-export function filterMenu(categories: MenuCategory[], query: string) {
-  const keyword = query.trim().toLowerCase();
+export function filterMenu(categories: MenuCategory[], query: string, language: Language = "en") {
+  const keyword = language === "en" ? query.trim().toLowerCase() : query.trim();
   if (!keyword) {
     return categories;
   }
 
   return categories.flatMap((category) => {
-    const categoryMatches = category.name.toLowerCase().includes(keyword);
+    const displayedCategory = translateCategoryName(category.name, language);
+    const categoryHaystack =
+      language === "en" ? displayedCategory.toLowerCase() : displayedCategory;
+    const categoryMatches = categoryHaystack.includes(keyword);
     const items = categoryMatches
       ? category.items
-      : category.items.filter((item) => itemMatchesKeyword(item, keyword));
+      : category.items.filter((item) => itemMatchesKeyword(item, keyword, language));
     return items.length > 0 ? [{ ...category, items }] : [];
   });
 }
 
-function itemMatchesKeyword(item: MenuItem, keyword: string) {
-  if (item.name.toLowerCase().includes(keyword)) {
+function itemMatchesKeyword(item: MenuItem, keyword: string, language: Language) {
+  const displayedName = translateItemName(item.name, language);
+  const nameHaystack = language === "en" ? displayedName.toLowerCase() : displayedName;
+  if (nameHaystack.includes(keyword)) {
     return true;
   }
-  return item.isSpicy && isSpicyKeyword(keyword);
-}
-
-function isSpicyKeyword(keyword: string) {
-  return keyword === "spicy" || keyword === "hot and spicy" || keyword === "hot & spicy";
+  return item.isSpicy && isSpicySearch(keyword, language);
 }

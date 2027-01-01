@@ -2,6 +2,7 @@ import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 
 import { useCart } from "@/components/cart/CartProvider";
 import { RestaurantHeader } from "@/components/menu/RestaurantHeader";
+import { useLanguage } from "@/lib/language";
 import { formatCents } from "@/lib/menu";
 
 export const Route = createFileRoute("/confirmation")({
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/confirmation")({
 
 function ConfirmationPage() {
   const { lastOrder } = useCart();
+  const { t } = useLanguage();
 
   if (!lastOrder) {
     return <Navigate to="/cart" />;
@@ -20,11 +22,13 @@ function ConfirmationPage() {
       <RestaurantHeader />
       <div className="h-14" aria-hidden />
       <div className="px-4 py-8">
-        <h1 className="text-xl font-semibold">Order Confirmation</h1>
-        <p className="mt-2 text-sm text-neutral-600">Your order has been placed.</p>
-        <p className="mt-4 text-sm">Total {formatCents(lastOrder.subtotalCents)}</p>
+        <h1 className="text-xl font-semibold">{t("orderConfirmation")}</h1>
+        <p className="mt-2 text-sm text-neutral-600">{t("orderPlaced")}</p>
+        <p className="mt-4 text-sm">
+          {t("total")} {formatCents(lastOrder.subtotalCents)}
+        </p>
         <Link to="/" className="mt-6 inline-flex text-sm text-[#A51F24] underline">
-          Back to menu
+          {t("backToMenu")}
         </Link>
       </div>
     </div>

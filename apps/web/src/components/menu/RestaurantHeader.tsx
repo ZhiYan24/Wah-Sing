@@ -3,10 +3,13 @@ import { ShoppingCart, User } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { useCart } from "@/components/cart/CartProvider";
+import { LanguageSwitcher } from "@/components/menu/LanguageSwitcher";
 import { signIn, signOut, useSession } from "@/lib/authClient";
+import { useLanguage } from "@/lib/language";
 
 export function RestaurantHeader() {
   const { itemCount } = useCart();
+  const { t } = useLanguage();
   const { data: auth } = useSession();
   const user = auth?.user;
   const [open, setOpen] = useState(false);
@@ -26,14 +29,17 @@ export function RestaurantHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between bg-[#D7B34E] px-4 text-[#A51F24]">
-      <span className="text-lg font-semibold tracking-wide">WAH SING</span>
+      <div className="flex items-center gap-1">
+        <span className="text-lg font-semibold tracking-wide">{t("restaurantTitle")}</span>
+        <LanguageSwitcher />
+      </div>
       <div className="flex items-center gap-1">
         <div className="relative" ref={menuRef}>
           {user ? (
             <button
               type="button"
               className="rounded-full p-2"
-              aria-label="Account"
+              aria-label={t("account")}
               aria-expanded={open}
               onClick={() => setOpen((current) => !current)}
             >
@@ -43,7 +49,7 @@ export function RestaurantHeader() {
             <button
               type="button"
               className="rounded-full p-2"
-              aria-label="Sign in"
+              aria-label={t("signIn")}
               onClick={() => signIn()}
             >
               <User className="size-5" aria-hidden />
@@ -60,7 +66,7 @@ export function RestaurantHeader() {
                     onClick={() => setOpen(false)}
                     className="mt-3 flex h-8 items-center justify-center rounded-md border border-[#DDDDDD] text-sm"
                   >
-                    Admin Dashboard
+                    {t("adminDashboard")}
                   </Link>
                 )}
                 <button
@@ -71,7 +77,7 @@ export function RestaurantHeader() {
                     signOut();
                   }}
                 >
-                  Sign out
+                  {t("signOut")}
                 </button>
               </div>
             </div>
@@ -81,7 +87,12 @@ export function RestaurantHeader() {
           to="/cart"
           className="relative rounded-full p-2"
           aria-label={
-            itemCount > 0 ? `Cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}` : "Cart"
+            itemCount > 0
+              ? t("cartCount", {
+                  count: itemCount,
+                  unit: itemCount === 1 ? t("item") : t("items"),
+                })
+              : t("cart")
           }
         >
           <ShoppingCart className="size-5" aria-hidden />

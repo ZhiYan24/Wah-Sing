@@ -1,8 +1,9 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
-import { setMenu } from "./msw/handlers.ts";
+import { userSession } from "./fixtures.ts";
+import { setAdminUsers, setMenu, setSession } from "./msw/handlers.ts";
 import { renderApp } from "./render.tsx";
 
 const menu = [
@@ -102,6 +103,7 @@ describe("menu homepage", () => {
 
     await user.click(await screen.findByRole("button", { name: "Add Fried Chicken Wings" }));
     expect(screen.getByRole("dialog")).toBeDefined();
+    expect(screen.getByText("Choose one")).toBeDefined();
     expect(screen.getByText("(No Side)")).toBeDefined();
     expect(screen.getByRole("radio", { name: "Regular" })).toHaveProperty("checked", true);
     expect(screen.getByRole("radio", { name: "Soft" })).toBeDefined();
@@ -123,10 +125,26 @@ describe("menu homepage", () => {
     const user = userEvent.setup();
 
     await user.click(await screen.findByRole("button", { name: "Add Fortune Cookies" }));
-    expect(screen.getByRole("dialog")).toBeDefined();
+    const extrasSheet = screen.getByRole("dialog");
+    expect(extrasSheet).toBeDefined();
+    expect(within(extrasSheet).queryByText("Choose one")).toBeNull();
+    expect(within(extrasSheet).getByText("$0.50")).toBeDefined();
     expect(screen.queryByRole("radio", { name: "Soft" })).toBeNull();
     expect(screen.queryByRole("radio", { name: "Regular" })).toBeNull();
     expect(screen.queryByRole("radio", { name: "Well done" })).toBeNull();
+  });
+
+  it("hides the price chooser when an item has one price", async () => {
+    setMenu(menu);
+    await renderApp("/");
+    const user = userEvent.setup();
+
+    await user.click(await screen.findByRole("button", { name: "Add Shrimp Egg Roll" }));
+    const sheet = screen.getByRole("dialog");
+    expect(sheet).toBeDefined();
+    expect(within(sheet).queryByText("Choose one")).toBeNull();
+    expect(within(sheet).queryByRole("radio", { name: "$1.75" })).toBeNull();
+    expect(within(sheet).getByText("$1.75")).toBeDefined();
   });
 
   it("keeps a seasonal item from being added", async () => {
@@ -135,6 +153,10 @@ describe("menu homepage", () => {
     const user = userEvent.setup();
 
     await user.click(await screen.findByRole("button", { name: "Add Lobster, Cantonese Style" }));
+    const seasonalSheet = screen.getByRole("dialog");
+    expect(within(seasonalSheet).queryByText("Choose one")).toBeNull();
+    expect(within(seasonalSheet).getByText("Seasonal")).toBeDefined();
+    expect(within(seasonalSheet).queryByText("Seasonal Price")).toBeNull();
     const addButton = screen.getByRole("button", { name: "Add to Cart" });
     expect(addButton).toHaveProperty("disabled", true);
   });
@@ -178,5 +200,90 @@ describe("menu homepage", () => {
     await user.clear(search);
     expect(await screen.findByText("Fried Chicken Wings")).toBeDefined();
     expect(screen.getByRole("button", { name: "House Special" })).toBeDefined();
+  });
+
+  it("switches the menu to Chinese from the globe", async () => {
+    setMenu(menu);
+    await renderApp("/");
+    const user = userEvent.setup();
+
+    expect(await screen.findByText("WAH SING")).toBeDefined();
+    await user.click(screen.getByRole("button", { name: "Language" }));
+    expect(screen.getByRole("button", { name: "English" }).getAttribute("aria-current")).toBe(
+      "true",
+    );
+    await user.click(screen.getByRole("button", { name: "繁體中文" }));
+
+    expect(await screen.findByRole("heading", { name: "歡迎光臨華新" })).toBeDefined();
+    expect(screen.getByText("華新")).toBeDefined();
+    expect(screen.queryByText("WAH SING")).toBeNull();
+    expect(screen.getByText("炸雞翅")).toBeDefined();
+    expect(screen.queryByText("Fried Chicken Wings")).toBeNull();
+    expect(screen.getByRole("button", { name: "招牌特色菜" })).toBeDefined();
+    expect(screen.getByText("附贈脆麵")).toBeDefined();
+    expect(screen.getAllByRole("button", { name: "查看詳情" })).toHaveLength(2);
+    expect(screen.getByText("時價")).toBeDefined();
+
+    const search = screen.getByRole("searchbox", { name: "搜尋菜單" });
+    await user.type(search, "shrimp");
+    expect(screen.getByText("沒有符合的菜式。")).toBeDefined();
+    expect(screen.queryByText("蝦卷")).toBeNull();
+
+    await user.clear(search);
+    await user.type(search, "蝦卷");
+    expect(screen.getByText("蝦卷")).toBeDefined();
+    expect(screen.queryByText("炸雞翅")).toBeNull();
+
+    await user.clear(search);
+    await user.type(search, "辣");
+    expect(screen.getByText("Hot and Sour Soup")).toBeDefined();
+    expect(screen.getByLabelText("香辣")).toBeDefined();
+    expect(screen.queryByText("炸雞翅")).toBeNull();
+  });
+
+  it("uses Simplified Chinese names and keeps cart data in English", async () => {
+    setMenu(menu);
+    await renderApp("/");
+    const user = userEvent.setup();
+
+    await user.click(await screen.findByRole("button", { name: "Language" }));
+    await user.click(screen.getByRole("button", { name: "简体中文" }));
+    expect(await screen.findByText("炸鸡翅")).toBeDefined();
+    expect(screen.getByText("华新")).toBeDefined();
+    expect(screen.getByRole("heading", { name: "欢迎光临华新" })).toBeDefined();
+
+    await user.click(screen.getByRole("button", { name: "加入 炸鸡翅" }));
+    expect(screen.getByText("无配菜")).toBeDefined();
+    await user.click(screen.getByRole("radio", { name: "附赠薯条 $9.00" }));
+    await user.click(screen.getByRole("button", { name: "加入购物车" }));
+    const status = await screen.findByRole("status");
+    expect(status.textContent).toBe("炸鸡翅 附赠薯条 已加入购物车。");
+
+    const stored = JSON.parse(localStorage.getItem("wahsing-cart") ?? "[]") as Array<{
+      name: string;
+      categoryName: string;
+      prices: Array<{ label: string | null }>;
+    }>;
+    expect(stored[0]?.name).toBe("Fried Chicken Wings");
+    expect(stored[0]?.categoryName).toBe("House Special");
+    expect(stored[0]?.prices[1]?.label).toBe("w. French Fries");
+  });
+
+  it("translates the account menu dashboard link and keeps the dashboard in English", async () => {
+    setMenu(menu);
+    setSession(userSession("admin"));
+    setAdminUsers([{ id: "alice", name: "Alice" }]);
+    await renderApp("/");
+    const user = userEvent.setup();
+
+    await user.click(await screen.findByRole("button", { name: "Language" }));
+    await user.click(screen.getByRole("button", { name: "繁體中文" }));
+    await user.click(await screen.findByRole("button", { name: "帳戶" }));
+    expect(screen.getByRole("link", { name: "管理員儀表板" })).toBeDefined();
+    expect(screen.queryByRole("link", { name: "Admin Dashboard" })).toBeNull();
+
+    await user.click(screen.getByRole("link", { name: "管理員儀表板" }));
+    expect(await screen.findByRole("heading", { name: "Admin Dashboard" })).toBeDefined();
+    expect(screen.queryByRole("heading", { name: "管理員儀表板" })).toBeNull();
   });
 });

@@ -6,6 +6,7 @@ import { useCart } from "@/components/cart/CartProvider";
 import { ItemSheet, SpicyMark } from "@/components/menu/ItemSheet";
 import { RestaurantHeader } from "@/components/menu/RestaurantHeader";
 import { $api } from "@/lib/apiClient";
+import { useLanguage } from "@/lib/language";
 import {
   filterMenu,
   rowPriceText,
@@ -13,16 +14,23 @@ import {
   type MenuItem,
   type MenuItemPrice,
 } from "@/lib/menu";
+import {
+  translateCategoryName,
+  translateCategoryNote,
+  translateItemName,
+  translatePriceLabel,
+} from "@/lib/translate";
 
 const HEADER_AND_NAV = 108;
 
 export function MenuHome() {
   const cart = useCart();
+  const { language, t } = useLanguage();
   const { data: categories, isPending, isError } = $api.useQuery("get", "/menu");
   const [query, setQuery] = useState("");
   const visibleCategories = useMemo(
-    () => (categories ? filterMenu(categories, query) : undefined),
-    [categories, query],
+    () => (categories ? filterMenu(categories, query, language) : undefined),
+    [categories, language, query],
   );
   const [activeId, setActiveId] = useState<number | null>(null);
   const [selected, setSelected] = useState<{ item: MenuItem; categoryName: string } | null>(null);
@@ -141,15 +149,26 @@ export function MenuHome() {
     }
   }
 
+  function displayedPriceText(prices: MenuItem["prices"]) {
+    const priceText = rowPriceText(prices);
+    if (priceText === "Show details") {
+      return t("showDetails");
+    }
+    if (priceText === "Seasonal") {
+      return t("seasonal");
+    }
+    return priceText;
+  }
+
   return (
     <div className="min-h-full bg-white text-[#252525]">
       <RestaurantHeader />
       <div className="h-14" aria-hidden />
       <section className="bg-white px-4 py-4">
-        <h1 className="text-xl font-semibold">Welcome to WAH SING</h1>
-        <p className="mt-1 text-sm text-neutral-600">Browse our menu and order your favorites.</p>
+        <h1 className="text-xl font-semibold">{t("welcome")}</h1>
+        <p className="mt-1 text-sm text-neutral-600">{t("welcomeBody")}</p>
         <label className="relative mt-3 block">
-          <span className="sr-only">Search menu</span>
+          <span className="sr-only">{t("searchMenu")}</span>
           <Search
             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-neutral-500"
             aria-hidden
@@ -158,7 +177,7 @@ export function MenuHome() {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search menu"
+            placeholder={t("searchMenu")}
             className="h-11 w-full rounded-md border border-[#DDDDDD] bg-white pr-3 pl-9 text-sm outline-none focus:border-[#A51F24]"
           />
         </label>
@@ -188,7 +207,7 @@ export function MenuHome() {
                     }`}
                     onClick={() => scrollToCategory(category)}
                   >
-                    {category.name}
+                    {translateCategoryName(category.name, language)}
                   </button>
                 );
               })}
@@ -197,10 +216,10 @@ export function MenuHome() {
         </>
       )}
       <div className="px-4 pb-28">
-        {isPending && <p className="py-8 text-sm text-neutral-600">Loading menu…</p>}
-        {isError && <p className="py-8 text-sm text-[#A51F24]">The menu could not be loaded.</p>}
+        {isPending && <p className="py-8 text-sm text-neutral-600">{t("loadingMenu")}</p>}
+        {isError && <p className="py-8 text-sm text-[#A51F24]">{t("menuLoadError")}</p>}
         {query.trim() && visibleCategories?.length === 0 && (
-          <p className="py-8 text-sm text-neutral-600">No items match your search.</p>
+          <p className="py-8 text-sm text-neutral-600">{t("noSearchResults")}</p>
         )}
         {visibleCategories?.map((category) => (
           <section
@@ -214,24 +233,29 @@ export function MenuHome() {
             }}
             className="pt-6"
           >
-            <h2 className="text-lg font-bold">{category.name}</h2>
-            {category.note && <p className="mt-1 text-sm text-neutral-600">{category.note}</p>}
+            <h2 className="text-lg font-bold">{translateCategoryName(category.name, language)}</h2>
+            {category.note && (
+              <p className="mt-1 text-sm text-neutral-600">
+                {translateCategoryNote(category.note, language)}
+              </p>
+            )}
             <ul>
               {category.items.map((item) => {
-                const priceText = rowPriceText(item.prices);
+                const priceText = displayedPriceText(item.prices);
+                const itemName = translateItemName(item.name, language);
                 return (
                   <li key={item.id} className="flex gap-3 border-b border-[#DDDDDD] py-4">
                     <div className="min-w-0 flex-1">
                       <p className="font-medium">
                         <span className="inline-flex items-center gap-1.5">
-                          {item.name}
+                          {itemName}
                           {item.isSpicy && <SpicyMark />}
                         </span>
                       </p>
                       {priceText && (
                         <button
                           type="button"
-                          className={`mt-1 text-sm ${priceText === "Show details" ? "text-[#A51F24]" : "text-[#252525]"}`}
+                          className={`mt-1 text-sm ${priceText === t("showDetails") ? "text-[#A51F24]" : "text-[#252525]"}`}
                           onClick={() => setSelected({ item, categoryName: category.name })}
                         >
                           {priceText}
@@ -242,7 +266,7 @@ export function MenuHome() {
                       <button
                         type="button"
                         className="absolute -right-1 -bottom-1 flex size-7 items-center justify-center rounded-full bg-[#A51F24] text-white"
-                        aria-label={`Add ${item.name}`}
+                        aria-label={t("addItem", { name: itemName })}
                         onClick={() => setSelected({ item, categoryName: category.name })}
                       >
                         <Plus className="size-4" aria-hidden />
@@ -260,14 +284,14 @@ export function MenuHome() {
           role="status"
           className="fixed bottom-20 left-1/2 z-30 w-max max-w-[calc(100%-1rem)] -translate-x-1/2 rounded-full bg-[#246B3C] px-2.5 py-1.5 text-center text-[10px] font-medium whitespace-nowrap text-white"
         >
-          {addedName} added to cart.
+          {t("addedToCart", { name: addedName })}
         </p>
       )}
       <Link
         to="/cart"
         className="fixed bottom-5 left-1/2 z-20 -translate-x-1/2 rounded-full bg-[#A51F24] px-6 py-3 text-sm font-medium text-white"
       >
-        Check Cart
+        {t("checkCart")}
       </Link>
       {selected && (
         <ItemSheet
@@ -277,7 +301,7 @@ export function MenuHome() {
           onClose={() => setSelected(null)}
           onAdd={(item, price, quantity, instructions, preparation) => {
             cart.addItem(item, price, quantity, instructions, selected.categoryName, preparation);
-            setAddedName(addedToCartName(item, price));
+            setAddedName(addedToCartName(item, price, language));
           }}
         />
       )}
@@ -285,6 +309,12 @@ export function MenuHome() {
   );
 }
 
-function addedToCartName(item: MenuItem, price: MenuItemPrice) {
-  return price.label ? `${item.name} ${price.label}` : item.name;
+function addedToCartName(
+  item: MenuItem,
+  price: MenuItemPrice,
+  language: Parameters<typeof translateItemName>[1],
+) {
+  const itemName = translateItemName(item.name, language);
+  const label = translatePriceLabel(price.label, language);
+  return label ? `${itemName} ${label}` : itemName;
 }

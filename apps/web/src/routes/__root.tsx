@@ -8,6 +8,7 @@ import { CartProvider } from "@/components/cart/CartProvider";
 import { NavBar } from "@/components/NavBar.tsx";
 import { PostHogIdentify } from "@/components/PostHogIdentify";
 import { MyToastContainer } from "@/components/ToastContainer";
+import { LanguageProvider } from "@/lib/language";
 
 // https://tanstack.com/router/v1/docs/framework/react/guide/router-context#how-about-an-external-data-fetching-library
 interface MyRouterContext {
@@ -19,15 +20,16 @@ function RootLayout() {
   const customerPage = pathname === "/" || pathname === "/cart" || pathname === "/confirmation";
 
   return (
-    <CartProvider>
-      <div className="flex h-dvh flex-col overflow-hidden">
-        <PostHogIdentify />
-        {!customerPage && <NavBar />}
-        <main className="flex min-h-0 flex-1 flex-col overflow-auto">
-          <Outlet />
-        </main>
-        <MyToastContainer />
-        {/* <TanStackDevtools
+    <LanguageProvider>
+      <CartProvider>
+        <div className="flex h-dvh flex-col overflow-hidden">
+          <PostHogIdentify />
+          {!customerPage && <NavBar />}
+          <main className="flex min-h-0 flex-1 flex-col overflow-auto">
+            <Outlet />
+          </main>
+          <MyToastContainer />
+          {/* <TanStackDevtools
           config={{
             position: "bottom-right",
           }}
@@ -42,8 +44,9 @@ function RootLayout() {
             },
           ]}
         /> */}
-      </div>
-    </CartProvider>
+        </div>
+      </CartProvider>
+    </LanguageProvider>
   );
 }
 

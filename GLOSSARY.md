@@ -1,6 +1,6 @@
 # Restaurant Ordering
 
-This context describes the restaurant's food offerings and the sections and prices used to present them.
+This context describes the restaurant's food offerings, the sections and prices used to present them, and the orders customers place from that menu.
 
 ## Language
 
@@ -25,3 +25,31 @@ _Avoid_: Price option
 
 **Seasonal Price**:
 A **Menu Item Price** whose amount is determined by seasonal availability.
+
+**Restaurant Title**:
+The wordmark on customer ordering pages. English shows **WAH SING**. Traditional Chinese shows **華新**. Simplified Chinese shows **华新**.
+
+**Display Language**:
+The language used to present customer ordering pages. English is the default. Traditional Chinese and Simplified Chinese are also available.
+_Avoid_: Locale, i18n, Mandarin, Spanish
+
+**Order**:
+A submitted set of **Menu Items** from one checkout, saved for staff to fulfill.
+
+**Order Number**:
+The public number shown with an **Order**. Numbering starts at 143.
+
+**Customer Name**:
+The name entered at checkout and shown with the **Order** on the staff dashboard.
+
+**Payment Status**:
+Whether an **Order** is unpaid or paid. A new **Order** starts unpaid.
+
+**Readiness Status**:
+Whether an **Order** is not ready or ready. A new **Order** starts not ready.
+
+**Active Order**:
+An **Order** that staff have not moved to Past.
+
+**Past Order**:
+An **Order** that staff marked completed and moved out of Active.
