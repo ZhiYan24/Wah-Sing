@@ -73,10 +73,10 @@ await pgServer.start();
 spawnApp("bun", ["run", "src/server.ts"], "apps/server");
 await waitFor(`${API_URL}/`);
 
-await runApp("bunx", ["vite", "build"], "apps/web");
+await runApp("bun", ["--bun", "vp", "build"], "apps/web");
 spawnApp(
-  "bunx",
-  ["vite", "preview", "--port", String(WEB_PORT), "--strictPort", "--host", "127.0.0.1"],
+  "bun",
+  ["--bun", "vp", "preview", "--port", String(WEB_PORT), "--strictPort", "--host", "127.0.0.1"],
   "apps/web",
 );
 await waitFor(WEB_URL);
