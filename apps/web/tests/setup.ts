@@ -1,7 +1,7 @@
 import { cleanup } from "@testing-library/react";
 import { afterAll, afterEach, beforeAll, beforeEach, vi } from "vitest";
 
-import { setAdminUsers, setMenu, setSession } from "./msw/handlers.ts";
+import { setAdminUsers, setMenu, setOrders, setSession } from "./msw/handlers.ts";
 import { server } from "./msw/server.ts";
 
 vi.mock("posthog-js/react", () => ({
@@ -29,6 +29,7 @@ beforeEach(() => {
   setSession(null);
   setAdminUsers([]);
   setMenu([]);
+  setOrders([]);
   localStorage.clear();
   sessionStorage.clear();
   document.documentElement.lang = "en";

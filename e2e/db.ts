@@ -23,7 +23,10 @@ export const adminUser = {
 };
 
 export async function resetDb() {
-  await db.execute(sql`TRUNCATE TABLE "session", "account", "verification", "user" CASCADE`);
+  await db.execute(
+    sql`TRUNCATE TABLE "customer_order_line", "customer_order", "session", "account", "verification", "user" CASCADE`,
+  );
+  await db.execute(sql`ALTER SEQUENCE customer_order_number_seq RESTART WITH 143`);
 }
 
 function accessToken(sub: string) {

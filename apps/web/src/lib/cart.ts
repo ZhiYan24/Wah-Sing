@@ -1,3 +1,4 @@
+import { fetchClient } from "@/lib/apiClient";
 import type { MenuItem, MenuItemPrice } from "@/lib/menu";
 
 export const PREPARATIONS = ["Soft", "Regular", "Well done"] as const;
@@ -17,6 +18,8 @@ export type CartLine = {
 };
 
 export type SubmittedOrder = {
+  orderNumber: number;
+  customerName: string;
   lines: CartLine[];
   subtotalCents: number;
   submittedAt: string;
@@ -103,7 +106,14 @@ export function loadSubmittedOrder(): SubmittedOrder | null {
   return readJson<SubmittedOrder>(ORDER_KEY);
 }
 
-export async function submitOrder(lines: CartLine[]): Promise<SubmittedOrder> {
+export async function submitOrder(
+  lines: CartLine[],
+  customerName: string,
+): Promise<SubmittedOrder> {
+  const trimmedName = customerName.trim();
+  if (!trimmedName) {
+    throw new Error("Customer name is required.");
+  }
   if (lines.length === 0) {
     throw new Error("Your cart is empty.");
   }
@@ -111,10 +121,28 @@ export async function submitOrder(lines: CartLine[]): Promise<SubmittedOrder> {
     throw new Error("One or more items cannot be ordered yet.");
   }
 
+  const { data, error } = await fetchClient.POST("/orders", {
+    body: {
+      customerName: trimmedName,
+      lines: lines.map((line) => ({
+        itemId: line.itemId,
+        priceId: line.priceId,
+        quantity: line.quantity,
+        instructions: line.instructions,
+        preparation: displayedPreparation(line),
+      })),
+    },
+  });
+  if (error || !data) {
+    throw new Error("The order could not be placed.");
+  }
+
   const order: SubmittedOrder = {
+    orderNumber: data.orderNumber,
+    customerName: data.customerName,
     lines,
-    subtotalCents: cartSubtotalCents(lines),
-    submittedAt: new Date().toISOString(),
+    subtotalCents: data.subtotalCents,
+    submittedAt: data.submittedAt,
   };
   sessionStorage.setItem(ORDER_KEY, JSON.stringify(order));
   return order;

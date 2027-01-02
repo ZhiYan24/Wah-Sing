@@ -24,7 +24,8 @@ function ConfirmationPage() {
       <div className="px-4 py-8">
         <h1 className="text-xl font-semibold">{t("orderConfirmation")}</h1>
         <p className="mt-2 text-sm text-neutral-600">{t("orderPlaced")}</p>
-        <p className="mt-4 text-sm">
+        <p className="mt-4 text-sm">{t("orderNumber", { number: lastOrder.orderNumber })}</p>
+        <p className="mt-2 text-sm">
           {t("total")} {formatCents(lastOrder.subtotalCents)}
         </p>
         <Link to="/" className="mt-6 inline-flex text-sm text-[#A51F24] underline">

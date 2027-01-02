@@ -18,13 +18,14 @@ interface MyRouterContext {
 function RootLayout() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const customerPage = pathname === "/" || pathname === "/cart" || pathname === "/confirmation";
+  const dashboardPage = pathname === "/dashboard";
 
   return (
     <LanguageProvider>
       <CartProvider>
         <div className="flex h-dvh flex-col overflow-hidden">
           <PostHogIdentify />
-          {!customerPage && <NavBar />}
+          {!customerPage && !dashboardPage && <NavBar />}
           <main className="flex min-h-0 flex-1 flex-col overflow-auto">
             <Outlet />
           </main>

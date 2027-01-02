@@ -15,13 +15,13 @@ test("a guest can see the app shell", async ({ page }) => {
   await expect(page.getByText("Home")).toBeVisible();
 });
 
-test("an admin can open the dashboard and see users", async ({ page, context }) => {
+test("an admin can open the orders dashboard", async ({ page, context }) => {
   await seedAlice();
   await seedAdmin();
   await signIn(context, adminUser.sessionToken);
   await page.goto("/dashboard");
 
-  await expect(page.getByRole("heading", { name: "Admin Dashboard" })).toBeVisible();
-  await expect(page.getByRole("cell", { name: "Alice", exact: true })).toBeVisible();
-  await expect(page.getByRole("cell", { name: "alice", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Orders" })).toBeVisible();
+  await expect(page.getByText("WAH SING")).toBeVisible();
+  await expect(page.getByText("No active orders.")).toBeVisible();
 });

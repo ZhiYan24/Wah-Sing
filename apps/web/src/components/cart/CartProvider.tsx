@@ -35,7 +35,7 @@ type CartContextValue = {
     preparation: Preparation | null,
   ) => void;
   removeLine: (lineId: string) => void;
-  placeOrder: () => Promise<SubmittedOrder>;
+  placeOrder: (customerName: string) => Promise<SubmittedOrder>;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -102,8 +102,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       removeLine(lineId) {
         commit(lines.filter((line) => line.id !== lineId));
       },
-      async placeOrder() {
-        const order = await submitOrder(lines);
+      async placeOrder(customerName: string) {
+        const order = await submitOrder(lines, customerName);
         commit([]);
         setLastOrder(order);
         return order;

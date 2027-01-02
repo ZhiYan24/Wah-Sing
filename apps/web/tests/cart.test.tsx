@@ -174,7 +174,7 @@ describe("cart page", () => {
     expect(screen.getAllByText("$7.00").length).toBeGreaterThan(0);
   });
 
-  it("places an order only after a successful submit", async () => {
+  it("requires a customer name before placing an order", async () => {
     setMenu(menu);
     await renderApp("/");
     const user = userEvent.setup();
@@ -183,8 +183,23 @@ describe("cart page", () => {
     await user.click(screen.getByRole("link", { name: "Check Cart" }));
     await user.click(await screen.findByRole("button", { name: "Place Order" }));
 
+    expect(screen.getByText("Enter your name to place the order.")).toBeDefined();
+    expect(screen.queryByRole("heading", { name: "Order Confirmation" })).toBeNull();
+  });
+
+  it("places an order only after a successful submit", async () => {
+    setMenu(menu);
+    await renderApp("/");
+    const user = userEvent.setup();
+
+    await addWings(user);
+    await user.click(screen.getByRole("link", { name: "Check Cart" }));
+    await user.type(await screen.findByLabelText("Name"), "Alex");
+    await user.click(screen.getByRole("button", { name: "Place Order" }));
+
     expect(await screen.findByRole("heading", { name: "Order Confirmation" })).toBeDefined();
     expect(screen.getByText("Your order has been placed.")).toBeDefined();
+    expect(screen.getByText("Order #143")).toBeDefined();
     expect(screen.getByText("Total $9.25")).toBeDefined();
   });
 
@@ -212,11 +227,13 @@ describe("cart page", () => {
     expect(screen.getByText("附贈薯條 · 正常")).toBeDefined();
     expect(screen.queryByText("Fried Chicken Wings")).toBeNull();
 
+    await user.type(screen.getByLabelText("姓名"), "Alex");
     await user.click(screen.getByRole("button", { name: "下單" }));
     expect(await screen.findByRole("heading", { name: "訂單確認" })).toBeDefined();
     expect(screen.getByText("華新")).toBeDefined();
     expect(screen.getByRole("button", { name: "語言" })).toBeDefined();
     expect(screen.getByText("您的訂單已送出。")).toBeDefined();
+    expect(screen.getByText("訂單編號 #143")).toBeDefined();
     expect(screen.getByText("合計 $9.25")).toBeDefined();
   });
 });

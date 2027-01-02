@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { userSession } from "./fixtures.ts";
-import { setAdminUsers, setMenu, setSession } from "./msw/handlers.ts";
+import { setMenu, setSession } from "./msw/handlers.ts";
 import { renderApp } from "./render.tsx";
 
 const menu = [
@@ -272,7 +272,6 @@ describe("menu homepage", () => {
   it("translates the account menu dashboard link and keeps the dashboard in English", async () => {
     setMenu(menu);
     setSession(userSession("admin"));
-    setAdminUsers([{ id: "alice", name: "Alice" }]);
     await renderApp("/");
     const user = userEvent.setup();
 
@@ -283,7 +282,7 @@ describe("menu homepage", () => {
     expect(screen.queryByRole("link", { name: "Admin Dashboard" })).toBeNull();
 
     await user.click(screen.getByRole("link", { name: "管理員儀表板" }));
-    expect(await screen.findByRole("heading", { name: "Admin Dashboard" })).toBeDefined();
+    expect(await screen.findByRole("heading", { name: "Orders" })).toBeDefined();
     expect(screen.queryByRole("heading", { name: "管理員儀表板" })).toBeNull();
   });
 });

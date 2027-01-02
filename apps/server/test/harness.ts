@@ -21,8 +21,9 @@ await migrate(testDb, { migrationsFolder });
 
 export async function resetDb() {
   await testDb.execute(
-    sql`TRUNCATE TABLE "menu_item_price", "menu_item", "menu_category", "session", "account", "verification", "user" RESTART IDENTITY CASCADE`,
+    sql`TRUNCATE TABLE "customer_order_line", "customer_order", "menu_item_price", "menu_item", "menu_category", "session", "account", "verification", "user" RESTART IDENTITY CASCADE`,
   );
+  await testDb.execute(sql`ALTER SEQUENCE customer_order_number_seq RESTART WITH 143`);
 }
 
 export async function seedUser(opts: {

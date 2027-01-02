@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 
 import { useCart } from "@/components/cart/CartProvider";
 import { ItemSheet, SpicyMark } from "@/components/menu/ItemSheet";
+import { useSession } from "@/lib/authClient";
 import {
   displayedPreparation,
   itemFromLine,
@@ -20,15 +21,22 @@ import { translateItemName, translatePreparation, translatePriceLabel } from "@/
 export function CartPage() {
   const cart = useCart();
   const { language, t } = useLanguage();
+  const { data: auth } = useSession();
   const navigate = useNavigate();
   const [editing, setEditing] = useState<CartLine | null>(null);
   const [removing, setRemoving] = useState<CartLine | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [customerName, setCustomerName] = useState<string | null>(null);
+  const nameValue = customerName ?? auth?.user?.name ?? "";
 
   async function placeOrder() {
     setError(null);
+    if (!nameValue.trim()) {
+      setError(t("customerNameRequired"));
+      return;
+    }
     try {
-      await cart.placeOrder();
+      await cart.placeOrder(nameValue);
       await navigate({ to: "/confirmation" });
     } catch {
       setError(t("placeOrderError"));
@@ -78,6 +86,16 @@ export function CartPage() {
               <span>{t("total")}</span>
               <span>{formatCents(cart.subtotalCents)}</span>
             </div>
+            <label className="mt-4 block">
+              <span className="text-sm font-medium text-[#252525]">{t("customerName")}</span>
+              <input
+                className="mt-2 h-11 w-full rounded-md border border-[#DDDDDD] px-3 text-sm text-[#252525]"
+                value={nameValue}
+                onChange={(event) => setCustomerName(event.target.value)}
+                placeholder={t("customerNamePlaceholder")}
+                autoComplete="name"
+              />
+            </label>
             {error && <p className="mt-3 text-sm text-[#A51F24]">{error}</p>}
             <button
               type="button"
