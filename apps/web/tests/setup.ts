@@ -40,6 +40,9 @@ afterEach(() => {
   cleanup();
 });
 
-afterAll(() => {
+afterAll(async () => {
+  // better-auth session cleanup is deferred by nanostores for 1000ms.
+  // If happy-dom tears down first, that timer throws "window is not defined".
+  await new Promise((resolve) => setTimeout(resolve, 1100));
   server.close();
 });
